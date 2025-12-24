@@ -1,0 +1,5436 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <meta http-equiv="x-ua-compatible" content="ie=edge">
+      
+        <meta name="description" content="Abinit documentation">
+      
+      
+        <link rel="canonical" href="https://docs.abinit.org/tutorial/bse/">
+      
+      
+        <meta name="author" content="The Abinit group">
+      
+      
+        <meta name="lang:clipboard.copy" content="Copy to clipboard">
+      
+        <meta name="lang:clipboard.copied" content="Copied to clipboard">
+      
+        <meta name="lang:search.language" content="en">
+      
+        <meta name="lang:search.pipeline.stopwords" content="True">
+      
+        <meta name="lang:search.pipeline.trimmer" content="True">
+      
+        <meta name="lang:search.result.none" content="No matching documents">
+      
+        <meta name="lang:search.result.one" content="1 matching document">
+      
+        <meta name="lang:search.result.other" content="# matching documents">
+      
+        <meta name="lang:search.tokenizer" content="[\s\-]+">
+      
+      <link rel="shortcut icon" href="../../images/favicon.ico">
+      <meta name="generator" content="mkdocs-0.17.5, mkdocs-material-2.6.6">
+    
+    
+      
+        <title>Bethe-Salpeter - abinit</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/application.78aab2dc.css">
+      
+        <link rel="stylesheet" href="../../assets/stylesheets/application-palette.6079476c.css">
+      
+    
+    
+    
+      <script src="../../assets/javascripts/modernizr.1aa3b519.js"></script>
+    
+
+    <!-- Jquery from Google CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    <!-- Load Jquery UI -->
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <!-- Handle jQuery plugin naming conflict between jQuery UI and Bootstrap 
+    https://stackoverflow.com/questions/13731400/jqueryui-tooltips-are-competing-with-twitter-bootstrap
+    -->
+    <script>
+      $.widget.bridge('uibutton', $.ui.button);
+      $.widget.bridge('uitooltip', $.ui.tooltip);
+    </script>
+
+    <!--
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/pepper-grinder/jquery-ui.css">
+    -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+
+    <!-- Bootstrap theme -->
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.11.0/build/css/themes/bootstrap.min.css"/>
+
+    <!-- Bootstrap http://getbootstrap.com/getting-started/ -->
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" 
+    integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+
+    <!-- Optional theme -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" 
+    integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" 
+    integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous">
+    </script>
+
+    <!-- font-awesome -->
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+
+    
+
+    <!--Pace support. http://github.hubspot.com/pace/ -->
+    <script>
+        paceOptions = {
+            ajax: true,      // disabled
+            document: true,  // activated
+            eventLag: false  // disabled
+            //target: 'article'
+            //elements: {selectors: ['.my-page']}
+        };
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.0.2/pace.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.0.2/themes/white/pace-theme-big-counter.min.css" />
+    <!--
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.0.2/themes/white/pace-theme-bounce.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.0.2/themes/blue/pace-theme-corner-indicator.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.0.2/themes/blue/pace-theme-flat-top.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.0.2/themes/blue/pace-theme-loading-bar.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.0.2/themes/blue/pace-theme-center-atom.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.0.2/themes/blue/pace-theme-flash.min.css" />
+    -->
+
+    <!-- MathJax support
+    <script type="text/javascript" async 
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
+    </script> 
+    -->
+    <!--
+    This is compatible with plotly.
+    -->
+    <script type="text/javascript" async 
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_SVG">
+    </script> 
+
+    <!--
+    Configure MathJax to produce automatic equation numbers http://docs.mathjax.org/en/latest/tex.html
+    -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        //jax: ["input/TeX","output/HTML-CSS"],
+        //tex2jax: {inlineMath: [['$','$']]},
+        //displayAlign: "center",
+        TeX: {
+            equationNumbers: { autoNumber: "AMS" },
+            extensions: ["AMSmath.js", "boldsymbol.js"],
+            Macros: {
+                "*": "{\\dagger}",
+                "ra": "{\\rangle}",
+                "la": "{\\langle}",
+                // Workaround for bm package. See https://github.com/mathjax/MathJax/issues/1219
+                bm: ["{\\boldsymbol #1}",1],
+                // Mathcal symbols
+                mcL: "{\\mathcal{L}}",
+                mcG: "{\\mathcal{G}}",
+                mcR: "{\\mathcal{R}}",
+                mcS: "{\\mathcal{S}}",
+                mcC: "{\\mathcal{C}}",
+                mcO: "{\\mathcal{O}}",
+                // Acronyms
+                KS: "{\\text{KS}}",
+                eph: "{\\text{e-ph}}",
+                ee: "{\\text{e-e}}",
+                phph: "{\\text{ph-ph}}",
+                FM: "{\\text{FM}}",
+                DW: "{\\text{DW}}",
+                QP: "{\\text{QP}}",
+                BZ: "{\\text{BZ}}",
+                sign: "{\\text{sign}}",
+                xc: "{\\text{xc}}",
+                tchi: "{\\tilde\\chi}",
+                // Symbols commonly used (k-points, eigenvalues ...)
+                rr: "{\\bf r}",
+                RR: "{\\bf R}",
+                tt: "{\\bf t}",
+                GG: "{\\bf G}",
+                kk: "{\\bf k}",
+                qq: "{\\bf q}",
+                kq: "{\\kk + \\qq}",
+                qG: "{\\bf q + G}",
+                kG: "{\\bf k + G}",
+                kmq: "{\\kk - \\qq}",
+                kpq: "{\\kk + \\qq}",
+                kpG: "{\\kk + \\GG}",
+                qpG: "{\\qq + \\GG}",
+                nk: "{n \\kk}",
+                enk: "{\\varepsilon_\\nk}",
+                emkq: "{\\varepsilon_{m\\kk+\\qq}}",
+                qnu: "{\\qq \\nu}",
+                wqnu: "{\\omega_{\\qnu}}",
+                vnk: "{\\mathbf{v}_{n\\kk}}",
+                vmkq: "{\\mathbf{v}_{m\\kk+\\qq}}",
+                vnka: "{\\mathrm{v}_{n\\kk,\\alpha}}",
+                vnkb: "{\\mathrm{v}_{n\\kk,\\beta}}",
+                ef: "{\\varepsilon_F}",
+                // EPH quantities
+                gkkp: "{g_{mn\\nu}(\\kk,\\qq)}",
+                gkq: "{g_{mn\\nu}(\\kk,\\qq)}",
+                //\newcommand{\gkkpL}{g_{mn\nu}^\Lc(\kb,\qb)}
+                // Many-body theory
+                Go: "{G_0}",
+                Wo: "{W_0}",
+                Ueff: "{U_{\\text{eff}}}",
+                // Greek symbols + tilde version
+                ee: "{\\epsilon}",
+                tee: "{\\tilde{\\epsilon}}",
+                ww: "{\\omega}",
+                tww: "{\\tilde\\omega}",
+                dd: "{\\,\\text{d}}",
+                vxc: "{v_\\xc}",
+                // symrel
+                Ri: "{\\mcR^{-1}}",
+                Rit: "{\\mcR^{-1\\tau}}",
+                // symrec
+                Si: "{\\mcS^{-1}}}",
+                Sit: "{\\Si^\\tau}}",
+                // partial and functional derivative.
+                PDER: ["{\\dfrac{\\partial #1}{\\partial #2}}", 2],
+                FDER: ["{\\dfrac{\\delta #1}{\\delta #2}}", 2],
+                // PAW
+                tPsi: "{\\tilde\\Psi}",
+                tpsi: "{\\tilde\\psi}",
+                tPhi: "{\\tilde\\Phi}",
+                tphi: "{\\tilde\\phi}",
+                tprj: "{\\tilde p}"
+            }
+          }
+      });
+    </script>
+
+    <!-- See http://docs.mathjax.org/en/latest/start.html 
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        extensions: ["tex2jax.js", "MathMenu.js", "MathZoom.js"],
+        jax: ["input/TeX", "output/HTML-CSS", "output/NativeMML],
+        tex2jax: {
+            inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+            displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+            processEscapes: true
+        },
+        "HTML-CSS": { availableFonts: ["TeX"] }
+      });
+    </script>
+    -->
+
+    
+    
+    
+
+    <!-- Introjs for Guided Tour -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intro.js/2.7.0/intro.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/2.7.0/introjs.min.css" />
+
+    <!-- Load fonts used for input variables -->
+    <!--
+    <link href="https://fonts.googleapis.com/css?family=Ubuntu+Mono" rel="stylesheet">
+    -->
+    <link href="https://fonts.googleapis.com/css?family=Inconsolata" rel="stylesheet">
+
+    
+      <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+      
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700|Roboto+Mono">
+        <style>body,input{font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif}code,kbd,pre{font-family:"Roboto Mono","Courier New",Courier,monospace}</style>
+      
+      <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../css/gallery.css">
+    
+      <link rel="stylesheet" href="../../css/my_codehilite.css">
+    
+    
+  </head>
+  
+    
+    
+    <body dir="ltr" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange">
+  
+    <svg class="md-svg">
+      <defs>
+        
+        
+          <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448"
+    viewBox="0 0 416 448" id="github">
+  <path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19-18.125
+        8.5-18.125-8.5-10.75-19-3.125-20.5 3.125-20.5 10.75-19 18.125-8.5
+        18.125 8.5 10.75 19 3.125 20.5zM320 304q0 10-3.125 20.5t-10.75
+        19-18.125 8.5-18.125-8.5-10.75-19-3.125-20.5 3.125-20.5 10.75-19
+        18.125-8.5 18.125 8.5 10.75 19 3.125 20.5zM360
+        304q0-30-17.25-51t-46.75-21q-10.25 0-48.75 5.25-17.75 2.75-39.25
+        2.75t-39.25-2.75q-38-5.25-48.75-5.25-29.5 0-46.75 21t-17.25 51q0 22 8
+        38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0
+        37.25-1.75t35-7.375 30.5-15 20.25-25.75 8-38.375zM416 260q0 51.75-15.25
+        82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5-41.75
+        1.125q-19.5 0-35.5-0.75t-36.875-3.125-38.125-7.5-34.25-12.875-30.25-20.25-21.5-28.75q-15.5-30.75-15.5-82.75
+        0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25
+        30.875q36.75-8.75 77.25-8.75 37 0 70 8 26.25-20.5
+        46.75-30.25t47.25-9.75q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34
+        99.5z" />
+</svg>
+        
+      </defs>
+    </svg>
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="drawer">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="search">
+    <label class="md-overlay" data-md-component="overlay" for="drawer"></label>
+    
+      <a href="#tutorial-on-bethe-salpeter-calculations" tabindex="1" class="md-skip">
+        Skip to content
+      </a>
+    
+    
+      <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="https://www.abinit.org" title="abinit" class="md-header-nav__button md-logo">
+          
+            <img src="../../images/logo-abinit-2015.png" width="48" height="48">
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <span class="md-flex__ellipsis md-header-nav__title">
+          
+            
+              
+                <span class="md-header-nav__parent">
+                  Tutorial
+                </span>
+              
+                <span class="md-header-nav__parent">
+                  Many-Body
+                </span>
+              
+            
+            Bethe-Salpeter
+          
+        </span>
+      </div>
+      <!-- Guided Tour with introjs. Add glow effect to button only if homepage -->
+      <div class="md-flex__cell md-flex__cell--shrink">
+           
+          
+          <a href="#" class="btn btn-xs btn-default  " id="guided-tour-button" title="Guided Tour" 
+              onclick="abidocs_guidedtour()">
+           <span class="fa fa-info-circle"></span></a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        
+          
+        
+      </div>
+      
+        <div class="md-flex__cell md-flex__cell--shrink">
+          <div class="md-header-nav__source">
+            
+
+
+  
+
+
+  <a href="https://github.com/abinit/abinit/" title="Go to repository" class="md-source" data-md-source="github">
+    
+      <div class="md-source__icon">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <use xlink:href="#github" width="24" height="24"></use>
+        </svg>
+      </div>
+    
+    <div class="md-source__repository">
+      github-abinit
+    </div>
+  </a>
+
+          </div>
+        </div>
+      
+      <div class="md-flex__cell md-flex__cell--shrink" id="previous_published_versions">
+        <div class="dropdown">
+          <button class="btn btn-basic btn-sm dropdown-toggle" type="button" data-toggle="dropdown">
+            9.4.2
+          <span class="caret"></span></button>
+          <ul class="dropdown-menu">
+            
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+</header>
+    
+    <div class="md-container">
+      
+        
+      
+      
+        
+
+  
+
+<nav class="md-tabs md-tabs--active" data-md-component="tabs">
+  <div class="md-tabs__inner md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../.." title="User Guide" class="md-tabs__link">
+          User Guide
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../../topics/features/" title="Topics" class="md-tabs__link">
+          Topics
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../../variables/" title="Variables" class="md-tabs__link">
+          Variables
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../" title="Tutorial" class="md-tabs__link md-tabs__link--active">
+          Tutorial
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../../theory/geometry/" title="Theory" class="md-tabs__link">
+          Theory
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../../developers/git_and_gitlab/" title="Developers" class="md-tabs__link">
+          Developers
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../../about/release-notes/" title="About" class="md-tabs__link">
+          About
+        </a>
+      
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+      
+      <main class="md-main">
+        <div class="md-main__inner md-grid" data-md-component="container">
+          
+            
+              <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="drawer">
+    <span class="md-nav__button md-logo">
+      
+        <img src="../../images/logo-abinit-2015.png" width="24" height="24">
+      
+    </span>
+    abinit
+  </label>
+  
+    <div class="md-nav__source">
+      
+
+
+  
+
+
+  <a href="https://github.com/abinit/abinit/" title="Go to repository" class="md-source" data-md-source="github">
+    
+      <div class="md-source__icon">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <use xlink:href="#github" width="24" height="24"></use>
+        </svg>
+      </div>
+    
+    <div class="md-source__repository">
+      github-abinit
+    </div>
+  </a>
+
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-1" type="checkbox" id="nav-1">
+    
+    <label class="md-nav__link" for="nav-1">
+      User Guide
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="1">
+      <label class="md-nav__title" for="nav-1">
+        User Guide
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../.." title="NewUser" class="md-nav__link">
+      NewUser
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/abinit/" title="Abinit" class="md-nav__link">
+      Abinit
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/aim/" title="Aim" class="md-nav__link">
+      Aim
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/anaddb/" title="Anaddb" class="md-nav__link">
+      Anaddb
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/cut3d/" title="Cut3d" class="md-nav__link">
+      Cut3d
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/fold2bloch/" title="Fold2Bloch" class="md-nav__link">
+      Fold2Bloch
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/mrgddb/" title="Mrgddb" class="md-nav__link">
+      Mrgddb
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/mrgscr/" title="Mrgscr" class="md-nav__link">
+      Mrgscr
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/multibinit/" title="Multibinit" class="md-nav__link">
+      Multibinit
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/optic/" title="Optic" class="md-nav__link">
+      Optic
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/respfn/" title="Respfn" class="md-nav__link">
+      Respfn
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/spacegroup/" title="Spacegroup" class="md-nav__link">
+      Spacegroup
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../guide/a-TDEP/" title="a-TDEP" class="md-nav__link">
+      a-TDEP
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-1-14" type="checkbox" id="nav-1-14">
+    
+    <label class="md-nav__link" for="nav-1-14">
+      Installation
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-1-14">
+        Installation
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../installation/" title="HowTo" class="md-nav__link">
+      HowTo
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../INSTALL_MacOS/" title="MacOS" class="md-nav__link">
+      MacOS
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../INSTALL_Ubuntu/" title="Ubuntu" class="md-nav__link">
+      Ubuntu
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../INSTALL_CentOS/" title="CentOS" class="md-nav__link">
+      CentOS
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../INSTALL_EasyBuild/" title="EasyBuild" class="md-nav__link">
+      EasyBuild
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../INSTALL_gpu/" title="GPUs" class="md-nav__link">
+      GPUs
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-2" type="checkbox" id="nav-2">
+    
+    <label class="md-nav__link" for="nav-2">
+      Topics
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="1">
+      <label class="md-nav__title" for="nav-2">
+        Topics
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/features/" title="Features" class="md-nav__link">
+      Features
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/" title="Topic List" class="md-nav__link">
+      Topic List
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Abipy/" title="Abipy" class="md-nav__link">
+      Abipy
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/APPA/" title="APPA" class="md-nav__link">
+      APPA
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Artificial/" title="Artificial" class="md-nav__link">
+      Artificial
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/AtomManipulator/" title="AtomManipulator" class="md-nav__link">
+      AtomManipulator
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/AtomTypes/" title="AtomTypes" class="md-nav__link">
+      AtomTypes
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Bader/" title="Bader" class="md-nav__link">
+      Bader
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Band2eps/" title="Band2eps" class="md-nav__link">
+      Band2eps
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Berry/" title="Berry" class="md-nav__link">
+      Berry
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/BandOcc/" title="BandOcc" class="md-nav__link">
+      BandOcc
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/BSE/" title="BSE" class="md-nav__link">
+      BSE
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/BoundingProcess/" title="BoundingProcess" class="md-nav__link">
+      BoundingProcess
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/ConstrainedDFT/" title="ConstrainedDFT" class="md-nav__link">
+      ConstrainedDFT
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/ConstrainedPol/" title="ConstrainedPol" class="md-nav__link">
+      ConstrainedPol
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Control/" title="Control" class="md-nav__link">
+      Control
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Coulomb/" title="Coulomb" class="md-nav__link">
+      Coulomb
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/CrossingBarriers/" title="CrossingBarriers" class="md-nav__link">
+      CrossingBarriers
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/CRPA/" title="CRPA" class="md-nav__link">
+      CRPA
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/crystal/" title="Crystal" class="md-nav__link">
+      Crystal
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/DFT+U/" title="DFT+U" class="md-nav__link">
+      DFT+U
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/DeltaSCF/" title="DeltaSCF" class="md-nav__link">
+      DeltaSCF
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/DensityPotential/" title="DensityPotential" class="md-nav__link">
+      DensityPotential
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Dev/" title="Dev" class="md-nav__link">
+      Dev
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/DFPT/" title="DFPT" class="md-nav__link">
+      DFPT
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/DMFT/" title="DMFT" class="md-nav__link">
+      DMFT
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/DynamicsMultibinit/" title="DynamicsMultibinit" class="md-nav__link">
+      DynamicsMultibinit
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/EffectiveMass/" title="EffectiveMass" class="md-nav__link">
+      EffectiveMass
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/EFG/" title="EFG" class="md-nav__link">
+      EFG
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Elastic/" title="Elastic" class="md-nav__link">
+      Elastic
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/ElPhonInt/" title="ElPhonInt" class="md-nav__link">
+      ElPhonInt
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/ElPhonTransport/" title="ElPhonTransport" class="md-nav__link">
+      ElPhonTransport
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/ElecDOS/" title="ElecDOS" class="md-nav__link">
+      ElecDOS
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/ElecBandStructure/" title="ElecBandStructure" class="md-nav__link">
+      ElecBandStructure
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/FileFormats/" title="FileFormats" class="md-nav__link">
+      FileFormats
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/FitProcess/" title="FitProcess" class="md-nav__link">
+      FitProcess
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/ForcesStresses/" title="ForcesStresses" class="md-nav__link">
+      ForcesStresses
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/FrequencyMeshMBPT/" title="FrequencyMeshMBPT" class="md-nav__link">
+      FrequencyMeshMBPT
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/GeoConstraints/" title="GeoConstraints" class="md-nav__link">
+      GeoConstraints
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/GeoOpt/" title="GeoOpt" class="md-nav__link">
+      GeoOpt
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Git/" title="Git" class="md-nav__link">
+      Git
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/GSintroduction/" title="GSintroduction" class="md-nav__link">
+      GSintroduction
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/GW/" title="GW" class="md-nav__link">
+      GW
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/GWls/" title="GWls" class="md-nav__link">
+      GWls
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Hybrids/" title="Hybrids" class="md-nav__link">
+      Hybrids
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/k-points/" title="K points" class="md-nav__link">
+      K points
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/LatticeModel/" title="LatticeModel" class="md-nav__link">
+      LatticeModel
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/LDAminushalf/" title="LDAminushalf" class="md-nav__link">
+      LDAminushalf
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/LOTF/" title="LOTF" class="md-nav__link">
+      LOTF
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/longwave/" title="Longwave" class="md-nav__link">
+      Longwave
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Macroave/" title="Macroave" class="md-nav__link">
+      Macroave
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/MagField/" title="MagField" class="md-nav__link">
+      MagField
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/MagMom/" title="MagMom" class="md-nav__link">
+      MagMom
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/MolecularDynamics/" title="MolecularDynamics" class="md-nav__link">
+      MolecularDynamics
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/multidtset/" title="Multidtset" class="md-nav__link">
+      Multidtset
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/nonlinear/" title="Nonlinear" class="md-nav__link">
+      Nonlinear
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Optic/" title="Optic" class="md-nav__link">
+      Optic
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Output/" title="Output" class="md-nav__link">
+      Output
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/parallelism/" title="Parallelism" class="md-nav__link">
+      Parallelism
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/PAW/" title="PAW" class="md-nav__link">
+      PAW
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/PIMD/" title="PIMD" class="md-nav__link">
+      PIMD
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Planewaves/" title="Planewaves" class="md-nav__link">
+      Planewaves
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Phonons/" title="Phonons" class="md-nav__link">
+      Phonons
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/PhononBands/" title="PhononBands" class="md-nav__link">
+      PhononBands
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/PhononWidth/" title="PhononWidth" class="md-nav__link">
+      PhononWidth
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/PortabilityNonRegression/" title="PortabilityNonRegression" class="md-nav__link">
+      PortabilityNonRegression
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/positron/" title="Positron" class="md-nav__link">
+      Positron
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/printing/" title="Printing" class="md-nav__link">
+      Printing
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/PseudosPAW/" title="PseudosPAW" class="md-nav__link">
+      PseudosPAW
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/q-points/" title="Q points" class="md-nav__link">
+      Q points
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/RandStopPow/" title="RandStopPow" class="md-nav__link">
+      RandStopPow
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Recursion/" title="Recursion" class="md-nav__link">
+      Recursion
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/RPACorrEn/" title="RPACorrEn" class="md-nav__link">
+      RPACorrEn
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/SCFControl/" title="SCFControl" class="md-nav__link">
+      SCFControl
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/SCFAlgorithms/" title="SCFAlgorithms" class="md-nav__link">
+      SCFAlgorithms
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/SelfEnergy/" title="SelfEnergy" class="md-nav__link">
+      SelfEnergy
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/SmartSymm/" title="SmartSymm" class="md-nav__link">
+      SmartSymm
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/spinpolarisation/" title="Spinpolarisation" class="md-nav__link">
+      Spinpolarisation
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/SpinDynamicsMultibinit/" title="SpinDynamicsMultibinit" class="md-nav__link">
+      SpinDynamicsMultibinit
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/STM/" title="STM" class="md-nav__link">
+      STM
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Susceptibility/" title="Susceptibility" class="md-nav__link">
+      Susceptibility
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/TDDFT/" title="TDDFT" class="md-nav__link">
+      TDDFT
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/a-TDEP/" title="a TDEP" class="md-nav__link">
+      a TDEP
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/TDepES/" title="TDepES" class="md-nav__link">
+      TDepES
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Temperature/" title="Temperature" class="md-nav__link">
+      Temperature
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/TransPath/" title="TransPath" class="md-nav__link">
+      TransPath
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/TuningSpeedMem/" title="TuningSpeedMem" class="md-nav__link">
+      TuningSpeedMem
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Unfolding/" title="Unfolding" class="md-nav__link">
+      Unfolding
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/UnitCell/" title="UnitCell" class="md-nav__link">
+      UnitCell
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/vdw/" title="Vdw" class="md-nav__link">
+      Vdw
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Verification/" title="Verification" class="md-nav__link">
+      Verification
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Wannier/" title="Wannier" class="md-nav__link">
+      Wannier
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/Wavelets/" title="Wavelets" class="md-nav__link">
+      Wavelets
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/xc/" title="Xc" class="md-nav__link">
+      Xc
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../topics/external_resources/" title="External Resources" class="md-nav__link">
+      External Resources
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-3" type="checkbox" id="nav-3">
+    
+    <label class="md-nav__link" for="nav-3">
+      Variables
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="1">
+      <label class="md-nav__title" for="nav-3">
+        Variables
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/" title="All Variables" class="md-nav__link">
+      All Variables
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-3-2" type="checkbox" id="nav-3-2">
+    
+    <label class="md-nav__link" for="nav-3-2">
+      Abinit
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-3-2">
+        Abinit
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/basic/" title="Basic" class="md-nav__link">
+      Basic
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/bse/" title="Bethe-Salpeter" class="md-nav__link">
+      Bethe-Salpeter
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/dev/" title="Developers" class="md-nav__link">
+      Developers
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/dmft/" title="DMFT" class="md-nav__link">
+      DMFT
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/eph/" title="Electron-Phonon" class="md-nav__link">
+      Electron-Phonon
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/ffield/" title="Varff" class="md-nav__link">
+      Varff
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/files/" title="File-handling" class="md-nav__link">
+      File-handling
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/geo/" title="Geometry" class="md-nav__link">
+      Geometry
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/gstate/" title="Ground-State" class="md-nav__link">
+      Ground-State
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/gw/" title="GW" class="md-nav__link">
+      GW
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/internal/" title="Internal" class="md-nav__link">
+      Internal
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/paral/" title="Parallelism" class="md-nav__link">
+      Parallelism
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/paw/" title="PAW" class="md-nav__link">
+      PAW
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/dfpt/" title="DFPT" class="md-nav__link">
+      DFPT
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/rlx/" title="Relaxation" class="md-nav__link">
+      Relaxation
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/vdw/" title="VdW" class="md-nav__link">
+      VdW
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/w90/" title="Wannier90" class="md-nav__link">
+      Wannier90
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/anaddb/" title="Anaddb" class="md-nav__link">
+      Anaddb
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/multibinit/" title="Multibinit" class="md-nav__link">
+      Multibinit
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/optic/" title="Optic" class="md-nav__link">
+      Optic
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/atdep/" title="a-TDEP" class="md-nav__link">
+      a-TDEP
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/aim/" title="Aim" class="md-nav__link">
+      Aim
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/external_parameters/" title="External Parameters" class="md-nav__link">
+      External Parameters
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../variables/varset_stats/" title="Statistics" class="md-nav__link">
+      Statistics
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-4" type="checkbox" id="nav-4" checked>
+    
+    <label class="md-nav__link" for="nav-4">
+      Tutorial
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="1">
+      <label class="md-nav__title" for="nav-4">
+        Tutorial
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../" title="Overview" class="md-nav__link">
+      Overview
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../compilation/" title="Building Abinit" class="md-nav__link">
+      Building Abinit
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-4-3" type="checkbox" id="nav-4-3">
+    
+    <label class="md-nav__link" for="nav-4-3">
+      Base Tutorials
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-4-3">
+        Base Tutorials
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../base1/" title="Base1" class="md-nav__link">
+      Base1
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../base2/" title="Base2" class="md-nav__link">
+      Base2
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../base3/" title="Base3" class="md-nav__link">
+      Base3
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../base4/" title="Base4" class="md-nav__link">
+      Base4
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../spin/" title="Spin" class="md-nav__link">
+      Spin
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-4-4" type="checkbox" id="nav-4-4">
+    
+    <label class="md-nav__link" for="nav-4-4">
+      PAW
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-4-4">
+        PAW
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../paw1/" title="PAW1" class="md-nav__link">
+      PAW1
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../paw2/" title="PAW2" class="md-nav__link">
+      PAW2
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../paw3/" title="PAW3" class="md-nav__link">
+      PAW3
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-4-5" type="checkbox" id="nav-4-5">
+    
+    <label class="md-nav__link" for="nav-4-5">
+      DFT_PLUS_U
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-4-5">
+        DFT_PLUS_U
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../dftu/" title="Dftu" class="md-nav__link">
+      Dftu
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../udet/" title="Udet" class="md-nav__link">
+      Udet
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../ucalc_crpa/" title="Ucalc crpa" class="md-nav__link">
+      Ucalc crpa
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-4-6" type="checkbox" id="nav-4-6">
+    
+    <label class="md-nav__link" for="nav-4-6">
+      DFPT
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-4-6">
+        DFPT
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../rf1/" title="RF1" class="md-nav__link">
+      RF1
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../rf2/" title="RF2" class="md-nav__link">
+      RF2
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../elastic/" title="Elastic" class="md-nav__link">
+      Elastic
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../ffield/" title="Ffield" class="md-nav__link">
+      Ffield
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../nlo/" title="Nlo" class="md-nav__link">
+      Nlo
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../dmft/" title="DMFT" class="md-nav__link">
+      DMFT
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-4-8" type="checkbox" id="nav-4-8">
+    
+    <label class="md-nav__link" for="nav-4-8">
+      EPH
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-4-8">
+        EPH
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../eph_intro/" title="Eph intro" class="md-nav__link">
+      Eph intro
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../eph4mob/" title="Eph4mob" class="md-nav__link">
+      Eph4mob
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../eph4zpr/" title="Eph4zpr" class="md-nav__link">
+      Eph4zpr
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-4-9" type="checkbox" id="nav-4-9">
+    
+    <label class="md-nav__link" for="nav-4-9">
+      EPH-legacy
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-4-9">
+        EPH-legacy
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../eph/" title="Eph" class="md-nav__link">
+      Eph
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../tdepes/" title="Tdepes" class="md-nav__link">
+      Tdepes
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-4-10" type="checkbox" id="nav-4-10" checked>
+    
+    <label class="md-nav__link" for="nav-4-10">
+      Many-Body
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-4-10">
+        Many-Body
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../gw1/" title="GW1" class="md-nav__link">
+      GW1
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../gw2/" title="GW2" class="md-nav__link">
+      GW2
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active">
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="toc">
+    
+      
+    
+    
+      <label class="md-nav__link md-nav__link--active" for="toc">
+        Bethe-Salpeter
+      </label>
+    
+    <a href="./" title="Bethe-Salpeter" class="md-nav__link md-nav__link--active">
+      Bethe-Salpeter
+    </a>
+    
+      
+<nav class="md-nav md-nav--secondary">
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="toc">Table of contents</label>
+    <ul class="md-nav__list" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#absorption-spectra-including-excitonic-effects" title="Absorption spectra including excitonic effects." class="md-nav__link">
+    Absorption spectra including excitonic effects.
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preparatory-steps-wfk-and-the-scr-file" title="Preparatory steps (WFK and the SCR file)" class="md-nav__link">
+    Preparatory steps (WFK and the SCR file)
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computing-the-absorption-spectrum-within-the-tamm-dancoff-approximation" title="Computing the absorption spectrum within the Tamm-Dancoff approximation" class="md-nav__link">
+    Computing the absorption spectrum within the Tamm-Dancoff approximation
+  </a>
+  
+    <nav class="md-nav">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-structure-of-the-input-file" title="The structure of the input file" class="md-nav__link">
+    The structure of the input file
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-files" title="Output files" class="md-nav__link">
+    Output files
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-exercises" title="Optional Exercises" class="md-nav__link">
+    Optional Exercises
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preliminary-discussion-about-convergence-studies" title="Preliminary discussion about convergence studies" class="md-nav__link">
+    Preliminary discussion about convergence studies
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convergence-with-respect-to-the-number-of-bands-in-the-transition-space" title="Convergence with respect to the number of bands in the transition space" class="md-nav__link">
+    Convergence with respect to the number of bands in the transition space
+  </a>
+  
+    <nav class="md-nav">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tips-for-expert-users" title="Tips for expert users" class="md-nav__link">
+    Tips for expert users
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convergence-with-respect-to-the-number-of-planewaves-in-the-screening" title="Convergence with respect to the number of planewaves in the screening" class="md-nav__link">
+    Convergence with respect to the number of planewaves in the screening
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convergence-with-respect-to-the-number-of-k-points" title="Convergence with respect to the number of k-points" class="md-nav__link">
+    Convergence with respect to the number of k-points
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#additional-exercises" title="Additional exercises" class="md-nav__link">
+    Additional exercises
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notes-on-the-mpi-implementation" title="Notes on the MPI implementation" class="md-nav__link">
+    Notes on the MPI implementation
+  </a>
+  
+</li>
+      
+      
+      
+      
+      
+    </ul>
+  
+</nav>
+    
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-4-11" type="checkbox" id="nav-4-11">
+    
+    <label class="md-nav__link" for="nav-4-11">
+      Parallelism
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-4-11">
+        Parallelism
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../basepar/" title="Base" class="md-nav__link">
+      Base
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../paral_gspw/" title="GSPW" class="md-nav__link">
+      GSPW
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../paral_gswvl/" title="GSWVL" class="md-nav__link">
+      GSWVL
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../paral_dfpt/" title="DFPT" class="md-nav__link">
+      DFPT
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../paral_images/" title="Images" class="md-nav__link">
+      Images
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../paral_mbt/" title="Many-Body" class="md-nav__link">
+      Many-Body
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../paral_moldyn/" title="Moldyn" class="md-nav__link">
+      Moldyn
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-4-12" type="checkbox" id="nav-4-12">
+    
+    <label class="md-nav__link" for="nav-4-12">
+      Multibinit
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-4-12">
+        Multibinit
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../lattice_model/" title="Lattice Model" class="md-nav__link">
+      Lattice Model
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../spin_model/" title="Spin Model" class="md-nav__link">
+      Spin Model
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../cut3d/" title="Cut3d" class="md-nav__link">
+      Cut3d
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../fold2bloch/" title="Fold2bloch" class="md-nav__link">
+      Fold2bloch
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../nuc/" title="Nuc" class="md-nav__link">
+      Nuc
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../optic/" title="Optic" class="md-nav__link">
+      Optic
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../positron/" title="Positron" class="md-nav__link">
+      Positron
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../tddft/" title="Tddft" class="md-nav__link">
+      Tddft
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../wannier90/" title="Wannier90" class="md-nav__link">
+      Wannier90
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-5" type="checkbox" id="nav-5">
+    
+    <label class="md-nav__link" for="nav-5">
+      Theory
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="1">
+      <label class="md-nav__title" for="nav-5">
+        Theory
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../theory/geometry/" title="Geometry" class="md-nav__link">
+      Geometry
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../theory/spherical_harmonics/" title="Spherical Harmonics" class="md-nav__link">
+      Spherical Harmonics
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../theory/wavefunctions/" title="Wavefunctions" class="md-nav__link">
+      Wavefunctions
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../theory/noncollinear/" title="Noncollinear" class="md-nav__link">
+      Noncollinear
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../theory/pseudopotentials/" title="Pseudopotentials" class="md-nav__link">
+      Pseudopotentials
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../theory/mbt/" title="Many-Body Perturbation Theory" class="md-nav__link">
+      Many-Body Perturbation Theory
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../theory/bse/" title="Bethe-Salpeter" class="md-nav__link">
+      Bethe-Salpeter
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../theory/documents/" title="Documents" class="md-nav__link">
+      Documents
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../theory/acknowledgments/" title="Acknowledgments" class="md-nav__link">
+      Acknowledgments
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../theory/bibliography/" title="Bibliography" class="md-nav__link">
+      Bibliography
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-6" type="checkbox" id="nav-6">
+    
+    <label class="md-nav__link" for="nav-6">
+      Developers
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="1">
+      <label class="md-nav__title" for="nav-6">
+        Developers
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/git_and_gitlab/" title="Git and Gitlab" class="md-nav__link">
+      Git and Gitlab
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/developers_howto/" title="HowTo for developers" class="md-nav__link">
+      HowTo for developers
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/abimkdocs/" title="Abimkdocs" class="md-nav__link">
+      Abimkdocs
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/markdown/" title="Markdown" class="md-nav__link">
+      Markdown
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-6-5" type="checkbox" id="nav-6-5">
+    
+    <label class="md-nav__link" for="nav-6-5">
+      Test Suite
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-6-5">
+        Test Suite
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/testsuite/" title="Test list" class="md-nav__link">
+      Test list
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/testsuite_howto/" title="Test Suite Howto" class="md-nav__link">
+      Test Suite Howto
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/new_testsuite/" title="YAML-based test suite Howto" class="md-nav__link">
+      YAML-based test suite Howto
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/yaml_tools_api/" title="YAML-based test suite Python tools and API" class="md-nav__link">
+      YAML-based test suite Python tools and API
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/XgType/" title="XgType" class="md-nav__link">
+      XgType
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-6-7" type="checkbox" id="nav-6-7">
+    
+    <label class="md-nav__link" for="nav-6-7">
+      Pseudos
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="2">
+      <label class="md-nav__title" for="nav-6-7">
+        Pseudos
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/psp1_info/" title="psp1" class="md-nav__link">
+      psp1
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/psp3_info/" title="psp3" class="md-nav__link">
+      psp3
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/psp45_info/" title="psp45" class="md-nav__link">
+      psp45
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/psp5spinorbit_info/" title="psp5" class="md-nav__link">
+      psp5
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/psp6_info/" title="psp6" class="md-nav__link">
+      psp6
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/psp8_info/" title="psp8" class="md-nav__link">
+      psp8
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/codestats/" title="Code stats" class="md-nav__link">
+      Code stats
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/autoconf_examples/" title="Autoconf_examples" class="md-nav__link">
+      Autoconf_examples
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../developers/testlink/" title="Test Page for linkcheck" class="md-nav__link">
+      Test Page for linkcheck
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-toggle md-nav__toggle" data-md-toggle="nav-7" type="checkbox" id="nav-7">
+    
+    <label class="md-nav__link" for="nav-7">
+      About
+    </label>
+    <nav class="md-nav" data-md-component="collapsible" data-md-level="1">
+      <label class="md-nav__title" for="nav-7">
+        About
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../about/release-notes/" title="Release Notes" class="md-nav__link">
+      Release Notes
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../about/contributing/" title="Contributing" class="md-nav__link">
+      Contributing
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../about/history/" title="History" class="md-nav__link">
+      History
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../about/license/" title="License" class="md-nav__link">
+      License
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary">
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="toc">Table of contents</label>
+    <ul class="md-nav__list" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#absorption-spectra-including-excitonic-effects" title="Absorption spectra including excitonic effects." class="md-nav__link">
+    Absorption spectra including excitonic effects.
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preparatory-steps-wfk-and-the-scr-file" title="Preparatory steps (WFK and the SCR file)" class="md-nav__link">
+    Preparatory steps (WFK and the SCR file)
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computing-the-absorption-spectrum-within-the-tamm-dancoff-approximation" title="Computing the absorption spectrum within the Tamm-Dancoff approximation" class="md-nav__link">
+    Computing the absorption spectrum within the Tamm-Dancoff approximation
+  </a>
+  
+    <nav class="md-nav">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-structure-of-the-input-file" title="The structure of the input file" class="md-nav__link">
+    The structure of the input file
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-files" title="Output files" class="md-nav__link">
+    Output files
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-exercises" title="Optional Exercises" class="md-nav__link">
+    Optional Exercises
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preliminary-discussion-about-convergence-studies" title="Preliminary discussion about convergence studies" class="md-nav__link">
+    Preliminary discussion about convergence studies
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convergence-with-respect-to-the-number-of-bands-in-the-transition-space" title="Convergence with respect to the number of bands in the transition space" class="md-nav__link">
+    Convergence with respect to the number of bands in the transition space
+  </a>
+  
+    <nav class="md-nav">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tips-for-expert-users" title="Tips for expert users" class="md-nav__link">
+    Tips for expert users
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convergence-with-respect-to-the-number-of-planewaves-in-the-screening" title="Convergence with respect to the number of planewaves in the screening" class="md-nav__link">
+    Convergence with respect to the number of planewaves in the screening
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convergence-with-respect-to-the-number-of-k-points" title="Convergence with respect to the number of k-points" class="md-nav__link">
+    Convergence with respect to the number of k-points
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#additional-exercises" title="Additional exercises" class="md-nav__link">
+    Additional exercises
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notes-on-the-mpi-implementation" title="Notes on the MPI implementation" class="md-nav__link">
+    Notes on the MPI implementation
+  </a>
+  
+</li>
+      
+      
+      
+      
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content">
+            <article class="md-content__inner md-typeset">
+              
+
+                
+                  <a href="https://github.com/abinit/abinit/edit/master/doc/tutorial/bse.md" title="Edit this page" class="md-icon md-content__icon">&#xE3C9;</a>
+                
+                
+                <h1 id="tutorial-on-bethe-salpeter-calculations">Tutorial on Bethe-Salpeter calculations<a class="headerlink" href="#tutorial-on-bethe-salpeter-calculations" title="Permanent link">&para;</a></h1>
+<h2 id="absorption-spectra-including-excitonic-effects">Absorption spectra including excitonic effects.<a class="headerlink" href="#absorption-spectra-including-excitonic-effects" title="Permanent link">&para;</a></h2>
+<p>This tutorial discusses how to calculate the macroscopic dielectric function
+including excitonic effects within the Bethe-Salpeter (BS) approach.
+Crystalline silicon is used as test case. A brief description of the formalism
+can be found in the <a class="wikilink theory-wikilink" href="../../theory/bse">Bether-Salpeter notes</a>.</p>
+<p>The user should be familiarized with the four basic tutorials of ABINIT and the <a href="../gw1">first GW tutorial</a>.</p>
+<p>Visualisation tools are NOT covered in this tutorial.
+Powerful visualisation procedures have been developed in the Abipy context,
+relying on matplotlib. See the README of <a href="https://github.com/abinit/abipy">Abipy</a>
+and the <a href="https://github.com/abinit/abitutorials">Abipy tutorials</a>.</p>
+<p>This tutorial should take about one hour to be completed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Supposing you made your own installation of ABINIT, the input files to run the examples
+are in the <em>~abinit/tests/</em> directory where <em>~abinit</em> is the <strong>absolute path</strong> of the abinit top-level directory.
+If you have NOT made your own install, ask your system administrator where to find the package,
+especially the executable and test files.</p>
+<p>In case you work on your own PC or workstation, to make things easier, we suggest you define
+some handy environment variables by executing the following lines in the terminal:</p>
+<div class="codehilite"><pre><span></span><span class="nb">export</span> <span class="nv">ABI_HOME</span><span class="o">=</span>Replace_with_absolute_path_to_abinit_top_level_dir <span class="c1"># Change this line</span>
+<span class="nb">export</span> <span class="nv">PATH</span><span class="o">=</span><span class="nv">$ABI_HOME</span>/src/98_main/:<span class="nv">$PATH</span>      <span class="c1"># Do not change this line: path to executable</span>
+<span class="nb">export</span> <span class="nv">ABI_TESTS</span><span class="o">=</span><span class="nv">$ABI_HOME</span>/tests/             <span class="c1"># Do not change this line: path to tests dir</span>
+<span class="nb">export</span> <span class="nv">ABI_PSPDIR</span><span class="o">=</span><span class="nv">$ABI_TESTS</span>/Psps_for_tests/  <span class="c1"># Do not change this line: path to pseudos dir</span>
+</pre></div>
+
+<p>Examples in this tutorial use these shell variables: copy and paste
+the code snippets into the terminal (<strong>remember to set ABI_HOME first!</strong>) or, alternatively,
+source the <code class="codehilite">set_abienv.sh</code> script located in the <em>~abinit</em> directory:</p>
+<div class="codehilite"><pre><span></span><span class="nb">source</span> ~abinit/set_abienv.sh
+</pre></div>
+
+<p>The &lsquo;export PATH&rsquo; line adds the directory containing the executables to your <a href="http://www.linfo.org/path_env_var.html">PATH</a>
+so that you can invoke the code by simply typing <em>abinit</em> in the terminal instead of providing the absolute path.</p>
+<p>To execute the tutorials, create a working directory (<code class="codehilite">Work*</code>) and
+copy there the input files of the lesson.</p>
+<p>Most of the tutorials do not rely on parallelism (except specific <a class="wikilink lesson-wikilink" href="../basepar">tutorials on parallelism</a>).
+However you can run most of the tutorial examples in parallel with MPI, see the <a class="wikilink topic-wikilink" data-content="How to set parameters for a parallel calculation" data-placement="auto right" data-toggle="popover" data-trigger="hover focus" href="../../topics/parallelism">topic on parallelism</a>.</p>
+</div>
+<h2 id="preparatory-steps-wfk-and-the-scr-file">Preparatory steps (WFK and the SCR file)<a class="headerlink" href="#preparatory-steps-wfk-and-the-scr-file" title="Permanent link">&para;</a></h2>
+<p>Before starting, you might consider to work in a different subdirectory as
+for the other tutorials. Why not Work_bs?</p>
+<p>Copy the input files <em>$ABI_TESTS/tutorial/Input/tbs_*.abi</em>.
+in the working directory <em>Work_bs</em>.</p>
+<p>Make sure that the Si.psp8 pseudopotential needed for running the tutorial is placed under 
+<em>$ABI_PSPDIR/Pseudodojo_nc_sr_04_pw_standard_psp8</em>.</p>
+<p>Now run immediately the calculation with the command:</p>
+<div class="codehilite"><pre><span></span>abinit tbs_1.abi &gt; tbs_1.log 2&gt; err &amp;
+</pre></div>
+
+
+<p>so that we can analyze the input file while the code is running.</p>
+<p>The input file is located in <em>$ABI_TESTS/tutorial/Input/tbs_1.abi</em>.
+The header reports a brief description of the calculation so read it carefully.
+Do not worry if some parts are not clear to you as we are going to discuss the
+calculation in step by step fashion.</p>
+<div class="text-center"><button type="button" id="uuid-49b36a12-aa54-403d-806a-4727f73e6247" class="btn btn-default btn-labeled">
+  <span class="btn-label"><i class="fa fa-window-restore" aria-hidden="true"></i></span>View tests/tutorial/Input/tbs_1.abi
+</button></div>
+
+<div id="uuid-326b5982-4928-4bc6-a777-66233d8add07" class="my_dialog" title="tests/tutorial/Input/tbs_1.abi" hidden><div><div class="codehilite small-text"><pre><span></span><span class="c1"># Crystalline silicon </span>
+<span class="c1"># Preparatory run for BS calculations</span>
+<span class="c1">#</span>
+<span class="c1"># There are four datasets specified in this input:</span>
+<span class="c1"># 1) Ground-state calculation to get the density.</span>
+<span class="c1"># 2) NSCF run to generate the WFK file on a symmetric k-mesh (4x4x4, gamma-centered) </span>
+<span class="c1"># 3) NSCF run to generate another WFK file on a shifted 4x4x4 k-mesh that breaks the symmetry of the BZ sampling</span>
+<span class="c1"># 4) SCR calculation with the WFK file generated in the second dataset </span>
+<span class="c1">#</span>
+ndtset <span class="m">4</span>
+
+<span class="c1"># Definition of the k-point grid</span>
+kptopt <span class="m">1</span>             <span class="c1"># Option for the automatic generation of k points,</span>
+ngkpt  <span class="m">4</span> <span class="m">4</span> <span class="m">4</span>         <span class="c1"># This mesh is too coarse for optical properties.</span>
+nshiftk <span class="m">1</span>
+shiftk  <span class="m">0</span>.0 <span class="m">0</span>.0 <span class="m">0</span>.0  <span class="c1"># Gamma-centered k-mesh</span>
+
+<span class="c1"># Dataset1: self-consistent calculation</span>
+<span class="c1">#</span>
+tolvrs1 <span class="m">1</span>.0d-8
+prtden1 <span class="m">1</span>
+
+<span class="c1"># Dataset2: definition of parameters for the calculation of the WFK file on the symmetric k-mesh.</span>
+<span class="c1">#</span>
+iscf2    -2       <span class="c1"># NSCF run</span>
+getden2  <span class="m">1</span>        <span class="c1"># Read previous density file</span>
+tolwfr2  <span class="m">1</span>.0d-8  
+nband2    <span class="m">105</span>     <span class="c1"># bands treated in the CG algorithm</span>
+nbdbuf2    <span class="m">5</span>      <span class="c1"># The last five states are excluded from the converge check</span>
+                  <span class="c1"># to facilitate the convergence </span>
+
+<span class="c1"># Dataset3: calculation of the WFK file on the shifted k-mesh to break the symmetry.</span>
+<span class="c1">#</span>
+iscf3    -2                
+getden3   <span class="m">1</span>
+tolwfr3  <span class="m">1</span>.0d-8  
+nband3    <span class="m">15</span>               <span class="c1"># Here we can reduce the number of bands since this WFK file </span>
+                           <span class="c1"># will be used to construct the transition space </span>
+nbdbuf3    <span class="m">5</span>               
+chksymbreak3 <span class="m">0</span>             <span class="c1"># To skip the check on the k-mesh.</span>
+shiftk3    <span class="m">0</span>.11 <span class="m">0</span>.21 <span class="m">0</span>.31  <span class="c1"># This shift breaks the symmetry of the k-mesh.</span>
+
+<span class="c1"># Dataset3: creation of the screening (eps^-1) matrix</span>
+<span class="c1">#</span>
+optdriver4 <span class="m">3</span>
+gwpara4    <span class="m">2</span>
+inclvkb4   <span class="m">2</span>
+awtr4      <span class="m">1</span>
+symchi4    <span class="m">1</span>
+getwfk4    <span class="m">2</span>
+ecuteps4   <span class="m">6</span>
+ecutwfn4   <span class="m">12</span>
+nband4    <span class="m">100</span>  <span class="c1"># This value leads to well converged QP energies, see the first GW tutorial</span>
+nfreqre4   <span class="m">1</span>   <span class="c1"># Only the static limit is needed for standard BSE calculations.</span>
+nfreqim4   <span class="m">0</span>
+
+<span class="c1"># VARIABLES COMMON TO THE DIFFERENT DATASETS</span>
+
+<span class="c1"># Definition of the unit cell: fcc</span>
+acell <span class="m">3</span>*10.217         <span class="c1"># This is equivalent to   10.217 10.217 10.217</span>
+rprim  <span class="m">0</span>.0  <span class="m">0</span>.5  <span class="m">0</span>.5   <span class="c1"># FCC primitive vectors (to be scaled by acell)</span>
+       <span class="m">0</span>.5  <span class="m">0</span>.0  <span class="m">0</span>.5
+       <span class="m">0</span>.5  <span class="m">0</span>.5  <span class="m">0</span>.0
+
+<span class="c1"># Definition of the atom types</span>
+ntypat <span class="m">1</span>         <span class="c1"># There is only one type of atom</span>
+znucl <span class="m">14</span>         <span class="c1"># The keyword &quot;zatnum&quot; refers to the atomic number of the</span>
+                 <span class="c1"># possible type(s) of atom. The pseudopotential(s)</span>
+                 <span class="c1"># mentioned in the &quot;files&quot; file must correspond</span>
+                 <span class="c1"># to the type(s) of atom. Here, the only type is Silicon.</span>
+
+<span class="c1"># Definition of the atoms</span>
+natom <span class="m">2</span>           <span class="c1"># There are two atoms</span>
+typat <span class="m">1</span> <span class="m">1</span>         <span class="c1"># They both are of type 1, that is, Silicon.</span>
+xred              <span class="c1"># Reduced coordinate of atoms</span>
+   <span class="m">0</span>.0  <span class="m">0</span>.0  <span class="m">0</span>.0
+   <span class="m">0</span>.25 <span class="m">0</span>.25 <span class="m">0</span>.25
+
+<span class="c1"># Definition of the planewave basis set </span>
+ecut <span class="m">12</span>         <span class="c1"># Maximal kinetic energy cut-off, in Hartree</span>
+
+istwfk *1
+nstep  <span class="m">50</span>      <span class="c1"># Maximal number of SCF cycles</span>
+diemac <span class="m">12</span>.0
+
+
+ pp_dirpath <span class="s2">&quot;</span><span class="nv">$ABI_PSPDIR</span><span class="s2">&quot;</span>
+ pseudos <span class="s2">&quot;Pseudodojo_nc_sr_04_pw_standard_psp8/Si.psp8&quot;</span>
+
+<span class="c1">##############################################################</span>
+<span class="c1"># This section is used only for regression testing of ABINIT #</span>
+<span class="c1">##############################################################</span>
+<span class="c1">#%%&lt;BEGIN TEST_INFO&gt;</span>
+<span class="c1">#%% [setup]</span>
+<span class="c1">#%% executable = abinit</span>
+<span class="c1">#%% test_chain = tbs_1.abi, tbs_2.abi, tbs_3.abi, tbs_4.abi</span>
+<span class="c1">#%% [files]</span>
+<span class="c1">#%% files_to_test = </span>
+<span class="c1">#%%   tbs_1.abo,  tolnlines= 20, tolabs=  1.1e-2,    tolrel=  4.0e-2</span>
+<span class="c1">#%% [shell]</span>
+<span class="c1">#%% post_commands =</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS3_WFK tbs_2i_WFK;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS4_SCR tbs_2i_SCR;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS3_WFK tbs_3i_DS1_WFK;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS4_SCR tbs_3i_DS1_SCR;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS3_WFK tbs_3i_DS2_WFK;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS4_SCR tbs_3i_DS2_SCR;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS3_WFK tbs_3i_DS3_WFK;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS4_SCR tbs_3i_DS3_SCR;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS3_WFK tbs_3i_DS4_WFK;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS4_SCR tbs_3i_DS4_SCR;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS3_WFK tbs_3i_DS5_WFK;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS4_SCR tbs_3i_DS5_SCR;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS3_WFK tbs_4i_DS1_WFK;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS4_SCR tbs_4i_DS1_SCR;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS3_WFK tbs_4i_DS2_WFK;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS4_SCR tbs_4i_DS2_SCR;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS3_WFK tbs_4i_DS3_WFK;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS4_SCR tbs_4i_DS3_SCR;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS3_WFK tbs_4i_DS4_WFK;</span>
+<span class="c1">#%%  ww_cp tbs_1o_DS4_SCR tbs_4i_DS4_SCR; </span>
+<span class="c1">#%% [paral_info]</span>
+<span class="c1">#%% max_nprocs = 4</span>
+<span class="c1">#%% [extra_info]</span>
+<span class="c1">#%% authors = M. Giantomassi</span>
+<span class="c1">#%% keywords = GW, BSE</span>
+<span class="c1">#%% description = </span>
+<span class="c1">#%%  Crystalline silicon </span>
+<span class="c1">#%%  Preparatory run for BS calculations</span>
+<span class="c1">#%% </span>
+<span class="c1">#%%  There are four datasets specified in this input:</span>
+<span class="c1">#%%  1) Ground-state calculation to get the density.</span>
+<span class="c1">#%%  2) NSCF run to generate the WFK file on a symmetric k-mesh (4x4x4, gamma-centered) </span>
+<span class="c1">#%%  3) NSCF run to generate another WFK file on a shifted 4x4x4 k-mesh that breaks the symmetry of the BZ sampling</span>
+<span class="c1">#%%  4) SCR calculation with the WFK file generated in the second dataset </span>
+<span class="c1">#%%&lt;END TEST_INFO&gt;</span>
+</pre></div>
+</div></div>
+
+<script> $(function() { abidocs_jqueryui_dialog("#uuid-326b5982-4928-4bc6-a777-66233d8add07", "#uuid-49b36a12-aa54-403d-806a-4727f73e6247") }); </script>
+
+<p>This input file generates the two WFK files and the SCR file needed for
+the subsequent Bethe-Salpeter computations. The first dataset performs a
+rather standard ground-state calculation on an <span><span class="MathJax_Preview">\Gamma</span><script type="math/tex">\Gamma</script></span>-centered 4x4x4 grid (64 k
+points in the full Brillouin Zone, folding to 8 k points in the irreducible wedge).
+Then the ground-state density is used in dataset 2 and 3 to generate
+two WFK files with a standard NSCF run and the conjugate-gradient method.</p>
+<p>Note that the WFK file computed in dataset 2 contains <strong>100 bands</strong> on the 4x4x4
+<strong>gamma-centered</strong> k-mesh whereas the WFK file produced in dataset 3 has only
+<strong>10 bands</strong> on a 4x4x4 k-mesh <strong>shifted</strong> along the direction</p>
+<div class="codehilite"><pre><span></span>shiftk3    0.11 0.21 0.31  # This shift breaks the symmetry of the k-mesh.
+</pre></div>
+
+
+<p>The <span><span class="MathJax_Preview">\Gamma</span><script type="math/tex">\Gamma</script></span>-centered k-mesh contains 8 points in the IBZ while the
+shifted k-mesh breaks the symmetry of the crystal leading to 64 points in the
+IBZ (actually the IBZ now coincides with the full Brillouin zone). The second
+mesh is clearly inefficient, so you might wonder why we are using such a
+bizarre sampling and, besides, why we need to generate two different WFK files!</p>
+<p>Indeed this approach strongly differs from the one we followed in the GW
+tutorials, but there is a good reason for doing so.
+It is anticipated that optical spectra <strong>converge slowly</strong> with the BZ sampling, and that
+<strong>symmetry-breaking k-meshes</strong> lead to faster convergence in <a class="wikilink codevar-wikilink" href="../../variables/basic#nkpt">nkpt</a> than the
+standard symmetric k-meshes commonly used for ground-state or GW calculations.</p>
+<p>This explains the bizarre shift but, still, why two WFK files? Why not 
+simply use the WFK file on the shifted k-mesh to compute the screening?</p>
+<p>The reason is that a screening calculation done with many empty bands on the
+shifted k-mesh would be very memory demanding as the code should allocate a
+huge portion of memory whose size scales with (<a class="wikilink codevar-wikilink" href="../../variables/basic#nband">nband</a> * <a class="wikilink codevar-wikilink" href="../../variables/basic#nkpt">nkpt</a>), and no
+symmetry can be used to reduce the number of k-points.</p>
+<p>To summarize: the WFK with the symmetric k-point sampling and 100 bands will
+be used to compute the screening, while the WFK file with the shifted k-mesh
+and 10 bands will be used to construct the transition space employed for
+solving the Bethe-Salpeter equation. The two k-meshes differ just for the
+shift thus they produce the same set of q-points (the list of q-points in the
+screening is defined as all the possible differences between the k-points of
+the WFK file). This means that, in the Bethe-Salpeter run, we can use the SCR file
+generated with the symmetric mesh even though the transition space is
+constructed with the shifted k-mesh.</p>
+<p>After this lengthy discussion needed to clarify this rather technical point,
+we can finally proceed to analyze the screening computation performed in the
+last dataset of <em>tbs_1.abi</em>.</p>
+<p>The SCR file is calculated in dataset 4 using <a class="wikilink codevar-wikilink" href="../../variables/basic#nband">nband</a> = 100 and <a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a> = 6.0 Ha.
+In the <a href="../gw1">first GW tutorial</a>, these
+values were found to give QP energies converged within 0.01 eV, so we are
+confident that our SCR file is well converged and it can be safely used for
+performing convergence tests in the Bethe-Salpeter part.</p>
+<p>Note that, for efficiency reasons, only the static limit of W is computed:</p>
+<div class="codehilite"><pre><span></span>nfreqre4  1   # Only the static limit of W is needed for standard BSE calculations.
+nfreqim4  0
+</pre></div>
+
+
+<p>Indeed, in the standard formulation of the Bethe-Salpeter equation, only the
+static limit of the screened interaction is needed to construct the Coulomb
+term of the BS Hamiltonian. Using a single frequency allows us to save some
+CPU time in the screening part, but keep in mind that this SCR file can only
+be used either for Bethe-Salpeter computations or for GW calculations
+employing the plasmon-pole models corresponding to <a class="wikilink codevar-wikilink" href="../../variables/gw#ppmodel">ppmodel</a> = 3, 4.</p>
+<p>At this point the calculation should have completed, but there is still one
+thing that we have to do before moving to the next paragraph.</p>
+<p>As we said, we will need the WFK file on the shifted k-mesh and the SCR file
+for our BS calculations so do not delete them! It is also a good idea to
+rename these precious files using more meaningful names <em>e.g.</em>:</p>
+<div class="codehilite"><pre><span></span>mv tbs_1o_DS2_WFK 444_gamma_WFK
+mv tbs_1o_DS3_WFK 444_shifted_WFK
+mv tbs_1o_DS4_SCR 444_SCR
+</pre></div>
+
+
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The list of k-points specified in the BS input files <strong>must equal</strong> the one used
+to generate the WFK file. Two new WFK files and a new SCR file must be
+generated from scratch if we want to change the k-point sampling used to
+construct the transition space.</p>
+</div>
+<h2 id="computing-the-absorption-spectrum-within-the-tamm-dancoff-approximation">Computing the absorption spectrum within the Tamm-Dancoff approximation<a class="headerlink" href="#computing-the-absorption-spectrum-within-the-tamm-dancoff-approximation" title="Permanent link">&para;</a></h2>
+<p>This section is intended to show how to perform a standard excitonic
+calculation within the Tamm-Dancoff approximation (TDA) using the Haydock iterative technique.
+The input file is <em>$ABI_TESTS/tutorial/tutorial/Input/tbs_2.abi</em>.</p>
+<p>Before running the job, we have to connect this calculation with the output
+results produced in <em>tbs_1.abi</em>.</p>
+<p>Use the Unix commands:</p>
+<div class="codehilite"><pre><span></span>ln -s 444_shifted_WFK tbs_2i_WFK
+ln -s 444_SCR tbs_2i_SCR
+</pre></div>
+
+
+<p>to create two symbolic links for the shifted WFK and the SCR file. The reason
+for doing so will be clear afterwards once we discuss the input file.</p>
+<p>This job lasts 1-2 minutes on a modern machine so it is worth running it
+before inspecting the input file.</p>
+<p>Copy the file <em>$ABI_TESTS/tutorial/Input/tbs_2.abi</em> in the working
+directory and issue:</p>
+<div class="codehilite"><pre><span></span>abinit tbs_2.abi &gt; tbs_2.log 2&gt; err &amp;
+</pre></div>
+
+
+<p>to put the job in background so that we can examine <em>tbs_2.abi</em>.</p>
+<p>Now open <em>$ABI_TESTS/tutorial/Input/tbs_2.abi</em> in your preferred editor and go
+to the next section where we discuss the most important variables governing a
+typical BS computation.</p>
+<div class="text-center"><button type="button" id="uuid-ff7a25ec-3f31-4f47-ba8a-bfe95c9efcf1" class="btn btn-default btn-labeled">
+  <span class="btn-label"><i class="fa fa-window-restore" aria-hidden="true"></i></span>View tests/tutorial/Input/tbs_2.abi
+</button></div>
+
+<div id="uuid-a8d26bd2-4d1b-469d-a7b1-aa7cdd7304fb" class="my_dialog" title="tests/tutorial/Input/tbs_2.abi" hidden><div><div class="codehilite small-text"><pre><span></span><span class="c1"># Crystalline silicon</span>
+<span class="c1"># BS run: Tamm-Dancoff approximation solved with the Haydock algorithm.</span>
+
+<span class="c1"># BSE run with Haydock iterative method (only resonant + W + v)</span>
+optdriver <span class="m">99</span>  <span class="c1"># BS calculation</span>
+irdwfk  <span class="m">1</span>     <span class="c1"># Read the WFK file produced in tbs_1 </span>
+irdscr  <span class="m">1</span>     <span class="c1"># Read the SCR file produced in tbs_1 </span>
+
+bs_calctype       <span class="m">1</span>       <span class="c1"># L0 is constructed with KS orbitals and energies.</span>
+mbpt_sciss          <span class="m">0</span>.8 eV  <span class="c1"># Scissors operator used to correct the KS band structure.</span>
+bs_exchange_term  <span class="m">1</span>       <span class="c1"># Exchange term included.</span>
+bs_coulomb_term   <span class="m">11</span>      <span class="c1"># Coulomb term included using the full matrix W_GG&#39;</span>
+bs_coupling       <span class="m">0</span>       <span class="c1"># Tamm-Dancoff approximation.</span>
+
+bs_loband         <span class="m">2</span> 
+nband             <span class="m">8</span>
+
+bs_freq_mesh <span class="m">0</span> <span class="m">6</span> <span class="m">0</span>.02 eV   <span class="c1"># Frequency mesh.</span>
+
+bs_algorithm        <span class="m">2</span>      <span class="c1"># Haydock method.</span>
+bs_haydock_niter   <span class="m">200</span>     <span class="c1"># Max number of iterations for the Haydock method.</span>
+bs_haydock_tol     <span class="m">0</span>.05 <span class="m">0</span>  <span class="c1"># Tolerance for the iterative method.</span>
+zcut               <span class="m">0</span>.15 eV <span class="c1"># complex shift to avoid divergences in the continued fraction.</span>
+
+<span class="c1"># Definition of the k-point grid</span>
+<span class="c1"># MUST be equal to the grid used for generating the WFK file.</span>
+kptopt <span class="m">1</span>                  <span class="c1"># Option for the automatic generation of k points,</span>
+ngkpt  <span class="m">4</span> <span class="m">4</span> <span class="m">4</span>              <span class="c1"># This mesh is too coarse for optical properties.</span>
+nshiftk <span class="m">1</span>
+shiftk    <span class="m">0</span>.11 <span class="m">0</span>.21 <span class="m">0</span>.31  <span class="c1"># This shift breaks the symmetry of the k-mesh.</span>
+chksymbreak <span class="m">0</span>             <span class="c1"># Mandatory for using symmetry-breaking k-meshes in the BS code.</span>
+
+ecutwfn <span class="m">12</span>.0               <span class="c1"># Cutoff for the wavefunction.</span>
+ecuteps <span class="m">2</span>.0               <span class="c1"># Cutoff for W and /bare v used to calculate the BS matrix elements.</span>
+inclvkb <span class="m">2</span>                 <span class="c1"># The commutator for the optical limit is correctly evaluated.</span>
+gw_icutcoul <span class="m">3</span>               <span class="c1"># Legacy value</span>
+
+<span class="c1"># VARIABLES COMMON TO THE DIFFERENT DATASETS</span>
+
+<span class="c1"># Definition of the unit cell: fcc</span>
+acell <span class="m">3</span>*10.217         <span class="c1"># This is equivalent to   10.217 10.217 10.217</span>
+rprim  <span class="m">0</span>.0  <span class="m">0</span>.5  <span class="m">0</span>.5   <span class="c1"># FCC primitive vectors (to be scaled by acell)</span>
+       <span class="m">0</span>.5  <span class="m">0</span>.0  <span class="m">0</span>.5
+       <span class="m">0</span>.5  <span class="m">0</span>.5  <span class="m">0</span>.0
+
+<span class="c1"># Definition of the atom types</span>
+ntypat <span class="m">1</span>         <span class="c1"># There is only one type of atom</span>
+znucl <span class="m">14</span>         <span class="c1"># The keyword &quot;zatnum&quot; refers to the atomic number of the</span>
+                 <span class="c1"># possible type(s) of atom. The pseudopotential(s)</span>
+                 <span class="c1"># mentioned in the &quot;files&quot; file must correspond</span>
+                 <span class="c1"># to the type(s) of atom. Here, the only type is Silicon.</span>
+
+<span class="c1"># Definition of the atoms</span>
+natom <span class="m">2</span>           <span class="c1"># There are two atoms</span>
+typat <span class="m">1</span> <span class="m">1</span>         <span class="c1"># They both are of type 1, that is, Silicon.</span>
+xred              <span class="c1"># Reduced coordinate of atoms</span>
+   <span class="m">0</span>.0  <span class="m">0</span>.0  <span class="m">0</span>.0
+   <span class="m">0</span>.25 <span class="m">0</span>.25 <span class="m">0</span>.25
+
+<span class="c1"># Definition of the planewave basis set </span>
+ecut <span class="m">12</span>        <span class="c1"># Maximal kinetic energy cut-off, in Hartree</span>
+
+istwfk *1
+nstep  <span class="m">50</span>      <span class="c1"># Maximal number of SCF cycles</span>
+diemac <span class="m">12</span>.0
+
+
+ pp_dirpath <span class="s2">&quot;</span><span class="nv">$ABI_PSPDIR</span><span class="s2">&quot;</span>
+ pseudos <span class="s2">&quot;Pseudodojo_nc_sr_04_pw_standard_psp8/Si.psp8&quot;</span>
+
+<span class="c1">##############################################################</span>
+<span class="c1"># This section is used only for regression testing of ABINIT #</span>
+<span class="c1">##############################################################</span>
+<span class="c1">#%%&lt;BEGIN TEST_INFO&gt;</span>
+<span class="c1">#%% [setup]</span>
+<span class="c1">#%% executable = abinit</span>
+<span class="c1">#%% test_chain = tbs_1.abi, tbs_2.abi, tbs_3.abi, tbs_4.abi</span>
+<span class="c1">#%% [files]</span>
+<span class="c1">#%% files_to_test = </span>
+<span class="c1">#%%   tbs_2.abo, tolnlines= 10, tolabs=  1.1e-2,    tolrel=  4.0e-2, fld_options =-ridiculous</span>
+<span class="c1">#%% [paral_info]</span>
+<span class="c1">#%% max_nprocs = 4</span>
+<span class="c1">#%% [extra_info]</span>
+<span class="c1">#%% authors = M. Giantomassi</span>
+<span class="c1">#%% keywords = GW, BSE</span>
+<span class="c1">#%% description = </span>
+<span class="c1">#%%  Crystalline silicon</span>
+<span class="c1">#%%   BS run: Tamm-Dancoff approximation solved with the Haydock algorithm.</span>
+<span class="c1">#%%&lt;END TEST_INFO&gt;</span>
+</pre></div>
+</div></div>
+
+<script> $(function() { abidocs_jqueryui_dialog("#uuid-a8d26bd2-4d1b-469d-a7b1-aa7cdd7304fb", "#uuid-ff7a25ec-3f31-4f47-ba8a-bfe95c9efcf1") }); </script>
+
+<h3 id="the-structure-of-the-input-file">The structure of the input file<a class="headerlink" href="#the-structure-of-the-input-file" title="Permanent link">&para;</a></h3>
+<p>First we need to set <a class="wikilink codevar-wikilink" href="../../variables/gstate#optdriver">optdriver</a> = 99 to call the BSE routines</p>
+<div class="codehilite"><pre><span></span>optdriver  99   # BS calculation
+</pre></div>
+
+
+<p>The variables <a class="wikilink codevar-wikilink" href="../../variables/files#irdwfk">irdwfk</a> and <a class="wikilink codevar-wikilink" href="../../variables/files#irdscr">irdscr</a> are similar to other &ldquo;ird&rdquo; variables
+of ABINIT and are used to read the files produced in the previous paragraph</p>
+<div class="codehilite"><pre><span></span>irdwfk  1  # Read the WFK file produced in tbs_1
+irdscr  1  # Read the SCR file produced in tbs_1
+</pre></div>
+
+
+<p>The code expects to find an input WFK file and an input SCR file.
+This is the reason why we had to create the two symbolic links before running the code.</p>
+<p>Then we have a list of five variables specifying how to construct the excitonic Hamiltonian.</p>
+<div class="codehilite"><pre><span></span>bs_calctype       1    # L0 constructed with KS orbitals and energies.
+mbpt_sciss   0.8 eV    # Scissors operator used to correct the KS band structure.
+bs_exchange_term  1    # Exchange term included.
+bs_coulomb_term  11    # Coulomb term included using the full matrix W_GG&#39;
+bs_coupling       0    # Tamm-Dancoff approximation.
+</pre></div>
+
+
+<p>The value <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_calctype">bs_calctype</a> = 1 specifies that the independent-particle
+polarizability should be constructed with the Kohn-Sham orbitals and energies
+read from the WFK file. To simulate the self-energy correction, the KS
+energies are corrected with a scissors operator of energy <a class="wikilink codevar-wikilink" href="../../variables/gw#mbpt_sciss">mbpt_sciss</a> = 0.8 eV.
+This permits us to avoid a cumbersome GW calculation for each state
+included in our transition space. The use of the scissors operator is a
+reasonable approximation for silicon but it might fail in more complicated
+systems in which the GW corrections cannot be simulated in terms of a simple
+rigid shift of the initial KS bands structure.</p>
+<p>The remaining three variables specify how to construct the excitonic Hamiltonian.
+<a class="wikilink codevar-wikilink" href="../../variables/bse#bs_exchange_term">bs_exchange_term</a> = 1 tells the code to calculate the exchange
+part of the kernel, hence this calculation includes local-field effects.
+The variable <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_coulomb_term">bs_coulomb_term</a> is used to select among different options that
+are available for the Coulomb term (please take some time to read the
+description of the variable and the relevant equations in the <a class="wikilink theory-wikilink" href="../../theory/bse">Bethe-Salpeter notes</a>.
+Finally <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_coupling">bs_coupling</a> = 0 specifies that the off-diagonal coupling blocks
+should be neglected (Tamm-Dancoff approximation).
+This particular combination of parameters thus corresponds to a Bethe-Salpeter
+calculation within the Tamm-Dancoff approximation with local field effects included.</p>
+<p>Then we have the specification of the bands used to construct the transition space:</p>
+<div class="codehilite"><pre><span></span>bs_loband   2
+nband       8
+</pre></div>
+
+
+<p>In this case all the bands around the gap whose index is between 2 and 8 are
+included in the basis set.</p>
+<p>The frequency mesh for the macroscopic dielectric function is specified by <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_freq_mesh">bs_freq_mesh</a></p>
+<div class="codehilite"><pre><span></span>bs_freq_mesh 0 6 0.02 eV  # Frequency mesh.
+</pre></div>
+
+
+<p>This triplet of real values defines a linear mesh that covers the range [0, 6] eV with a step of 0.02 eV.
+The number of frequency points in the mesh does not
+have any significant effect on the CPU time, but it is important to stress
+that the number of bands included in the transition space defines, in
+conjunction with the number of k-points, the frequency range that can be
+described. As a consequence <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_loband">bs_loband</a> and <a class="wikilink codevar-wikilink" href="../../variables/basic#nband">nband</a> should be subject to
+an accurate converge study.</p>
+<p>Then we have the parameters that define and control the algorithm employed to
+calculate the macroscopic dielectric function</p>
+<div class="codehilite"><pre><span></span>bs_algorithm        2      # Haydock method (this is the default value).
+bs_haydock_niter   100     # Max number of iterations for the Haydock method.
+bs_haydock_tol     0.05    # Tolerance for the iterative method.
+zcut               0.15 eV # Complex shift to avoid divergences in the continued fraction.
+</pre></div>
+
+
+<p><a class="wikilink codevar-wikilink" href="../../variables/bse#bs_algorithm">bs_algorithm</a> specifies the algorithm used to calculate the macroscopic dielectric function.
+In this case we use the iterative Haydock technique whose
+maximum number of iterations is given by <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_haydock_niter">bs_haydock_niter</a>.
+The iterative algorithm stops when the difference between two consecutive evaluations of the
+optical spectra is less than <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_haydock_tol">bs_haydock_tol</a>.
+The input variable <a class="wikilink codevar-wikilink" href="../../variables/gw#zcut">zcut</a> gives the complex shift to avoid divergences in the continued fraction.
+From a physical point of view, this parameters mimics the experimental broadening of
+the absorption peaks. In this test, due to the coarseness of the k-mesh, we
+have to use a value slightly larger than the default one (0.1 eV) in order to
+facilitate the convergence of the Haydock algorithm.
+Ideally, one should perform a convergence study by decreasing the value of <a class="wikilink codevar-wikilink" href="../../variables/gw#zcut">zcut</a> for increasing number of k-points.</p>
+<p>The k-point sampling is specified by the set of variables.</p>
+<div class="codehilite"><pre><span></span>kptopt 1                # Option for the automatic generation of k points,
+ngkpt  4 4 4            # This mesh is too coarse for optical properties.
+nshiftk 1
+shiftk  0.11 0.21 0.31  # This shift breaks the symmetry of the k-mesh.
+chksymbreak 0           # Mandatory for using symmetry-breaking k-meshes in the BS code.
+</pre></div>
+
+
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The values of <a class="wikilink codevar-wikilink" href="../../variables/basic#kptopt">kptopt</a>, <a class="wikilink codevar-wikilink" href="../../variables/basic#ngkpt">ngkpt</a>, <a class="wikilink codevar-wikilink" href="../../variables/basic#nshiftk">nshiftk</a>, and <a class="wikilink codevar-wikilink" href="../../variables/basic#shiftk">shiftk</a> <strong>must equal</strong>
+the ones used to specify the grid for the WFK file.
+<a class="wikilink codevar-wikilink" href="../../variables/gstate#chksymbreak">chksymbreak</a> = 0 is used to bypass the check on symmetry breaking that, otherwise, would make the code stop.</p>
+</div>
+<p>The last section of the input file</p>
+<div class="codehilite"><pre><span></span>ecutwfn 12.0   # Cutoff for the wavefunction.
+ecuteps 2.0   # Cutoff for W and /bare v used to calculate the BS matrix elements.
+inclvkb 2     # The Commutator for the optical limit is correctly evaluated.
+</pre></div>
+
+
+<p>specifies the parameters used to calculate the kernel matrix elements and the
+matrix elements of the dipole operator.
+We have already encountered these variables in the <a href="../gw1">first GW tutorial</a> of the GW tutorial
+so their meaning is (hopefully) familiar to you.
+A more detailed discussion of the role played by these variables in the BS code
+can be found in the <a class="wikilink theory-wikilink" href="../../theory/bse">Bether-Salpeter notes</a>.</p>
+<h3 id="output-files">Output files<a class="headerlink" href="#output-files" title="Permanent link">&para;</a></h3>
+<p>The output file, <em>tbs_2.abo</em>, reports the basic parameters of the calculation
+and eventual WARNINGs that are issued if the iterative method does not converge.
+Please take some time to understand its structure.</p>
+<p>Could you answer the following questions?</p>
+<ol>
+<li>How many transitions are included in the basis set?</li>
+<li>How many directions are used to evaluate the optical limit?</li>
+<li>What is the value of the Lorentzian broadening used in the continued fraction?</li>
+</ol>
+<p>After this digression on the main output file, we can finally proceed to
+analyse the output data of the computation.</p>
+<p>The most important results are stored in five different files:</p>
+<ul>
+<li><em>tbs_2o_BSR</em></li>
+<li><em>tbs_2o_HAYDR_SAVE</em></li>
+<li><em>tbs_2o_RPA_NLF_MDF</em></li>
+<li><em>tbs_2o_GW_NLF_MDF</em></li>
+<li><em>tbs_2o_EXC_MDF</em></li>
+</ul>
+<p>In what follows, we provide a brief description of the format and of the
+content of each output file.</p>
+<dl>
+<dt>tbs_2o_BSR:</dt>
+<dd>
+<p>This binary file stores the upper triangle of the resonant block (the matrix
+is Hermitian hence only the non-redundant part is computed and saved on file).
+The BSR file can be used to restart the run from a previous computation using
+the variables <a class="wikilink codevar-wikilink" href="../../variables/files#getbsreso">getbsreso</a> or <a class="wikilink codevar-wikilink" href="../../variables/files#irdbsreso">irdbsreso</a>. This restart capability is
+useful for restarting the Haydock method if convergence was not achieved or to
+execute Haydock computations with different values of <a class="wikilink codevar-wikilink" href="../../variables/gw#zcut">zcut</a>. <a class="wikilink codevar-wikilink" href="../../variables/files#getbsreso">getbsreso</a>
+and <a class="wikilink codevar-wikilink" href="../../variables/files#irdbsreso">irdbsreso</a> are also handy if one wants to include the coupling on top
+of a pre-existing TDA calculation since the code uses two different files to
+store the resonant and the coupling block (BSC is the prefix used for the
+files storing the coupling term).</p>
+</dd>
+<dt>tbs_2o_HAYDR_SAVE:</dt>
+<dd>
+<p>It is a binary file containing the results of the Haydock method: the
+coefficient of the tridiagonal matrix and the three vectors employed in the
+iterative algorithm. It is usually used to restart the algorithm if
+convergence has not been achieved (see the related input variables <a class="wikilink codevar-wikilink" href="../../variables/files#gethaydock">gethaydock</a> and <a class="wikilink codevar-wikilink" href="../../variables/files#irdhaydock">irdhaydock</a>).</p>
+</dd>
+<dt>tbs_2o_RPA_NLF_MDF and tbs_2o_GW_NLF_MDF</dt>
+<dd>
+<p>The RPA spectrum without local field effects obtained with KS energies and the
+GW energies, respectively (mnemonics: NLF stands for No Local Field, while MDF
+stands for Macroscopic Dielectric Function).</p>
+</dd>
+<dt>tbs_2o_EXC_MDF</dt>
+<dd>
+<p>Formatted file reporting the macroscopic dielectric function with excitonic effects.</p>
+</dd>
+</dl>
+<p>The <em>EXC_MDF</em> file contains the most important results of our
+calculation so it is worth spending some time to discuss its format.</p>
+<p>First we have a header reporting the basic parameters of the calculation:</p>
+<div class="codehilite"><pre><span></span><span class="c1"># Macroscopic dielectric function obtained with the BS equation.</span>
+<span class="c1">#  RPA L0 with KS energies and KS wavefunctions     LOCAL FIELD EFFECTS INCLUDED</span>
+<span class="c1"># RESONANT-ONLY calculation</span>
+<span class="c1"># Coulomb term constructed with full W(G1,G2)</span>
+<span class="c1"># Scissor operator energy =  0.8000 [eV]</span>
+<span class="c1"># Tolerance =  0.0500 0.0000</span>
+<span class="c1"># npweps  = 27</span>
+<span class="c1"># npwwfn  = 531</span>
+<span class="c1"># nbands  = 8</span>
+<span class="c1"># loband  = 2</span>
+<span class="c1"># nkibz   = 64</span>
+<span class="c1"># nkbz    = 64</span>
+<span class="c1"># Lorentzian broadening =  0.1500 [eV]</span>
+</pre></div>
+
+<p>then the list of q-points giving the direction of the incident photon:</p>
+<div class="codehilite"><pre><span></span><span class="c1">#  List of q-points for the optical limit:</span>
+<span class="c1"># q =  0.938821, 0.000000, 0.000000, [Reduced coords]</span>
+<span class="c1"># q =  0.000000, 0.938821, 0.000000, [Reduced coords]</span>
+<span class="c1"># q =  0.000000, 0.000000, 0.938821, [Reduced coords]</span>
+<span class="c1"># q =  0.000000, 0.813043, 0.813043, [Reduced coords]</span>
+<span class="c1"># q =  0.813043, 0.000000, 0.813043, [Reduced coords]</span>
+<span class="c1"># q =  0.813043, 0.813043, 0.000000, [Reduced coords]</span>
+</pre></div>
+
+<p>By default the code calculates the macroscopic dielectric function considering
+six different directions in q-space (the three basis vectors of the reciprocal
+lattice and the three Cartesian axis). It is possible to specify custom
+directions using the input variables <a class="wikilink codevar-wikilink" href="../../variables/gw#gw_nqlwl">gw_nqlwl</a> and <a class="wikilink codevar-wikilink" href="../../variables/gw#gw_qlwl">gw_qlwl</a>.</p>
+<p>Then comes the section with the real and the imaginary part of the macroscopic
+dielectric as a function of frequency for the different directions:</p>
+<div class="codehilite"><pre><span></span><span class="c1"># omega [eV]    RE(eps(q=1)) IM(eps(q=1) RE(eps(q=2) ) ... </span>
+  <span class="m">0</span>.000   <span class="m">17</span>.9912    <span class="m">0</span>.0000   <span class="m">17</span>.9578    <span class="m">0</span>.0000   <span class="m">14</span>.2584    <span class="m">0</span>.0000   <span class="m">13</span>.9627    <span class="m">0</span>.0000   <span class="m">17</span>.0848    <span class="m">0</span>.0000   <span class="m">17</span>.0421    <span class="m">0</span>.0000
+.... .... ...
+</pre></div>
+
+<p>You can visualize the data using your preferred software. For instance, with <a href="http://www.gnuplot.info/">gnuplot</a> </p>
+<div class="codehilite"><pre><span></span><span class="k">p</span> <span class="s">&quot;tbs_2o_EXC_MDF&quot;</span> <span class="nb">u</span> <span class="mi">1</span><span class="o">:</span><span class="mi">3</span> <span class="nb">w</span> <span class="n">l</span>
+</pre></div>
+
+<p>will plot the imaginary part of the macroscopic dielectric function (the
+absorption spectrum) for the first q-point. You should obtain a graphic
+similar to the one reported below</p>
+<p><img alt="" src="../bse_assets/tbs2_1.png" /></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These results are not converged, we postpone the discussion
+about convergence tests to the next paragraphs of this tutorial.</p>
+</div>
+<p>The most important feature of the spectrum is the presence of two peaks
+located at around 3.4 and 4.3 eV. To understand the nature of these peaks and
+the role played by the BS kernel, it is useful to compare the excitonic
+spectra with the RPA results obtained without local field effects.</p>
+<p>Use the sequence of gnuplot command</p>
+<div class="codehilite"><pre><span></span><span class="k">p</span>   <span class="s">&quot;tbs_2o_EXC_MDF&quot;</span>     <span class="nb">u</span> <span class="mi">1</span><span class="o">:</span><span class="mi">3</span> <span class="nb">w</span> <span class="n">l</span>
+<span class="k">rep</span> <span class="s">&quot;tbs_2o_RPA_NLF_MDF&quot;</span> <span class="nb">u</span> <span class="mi">1</span><span class="o">:</span><span class="mi">3</span> <span class="nb">w</span> <span class="n">l</span>
+<span class="k">rep</span> <span class="s">&quot;tbs_2o_GW_NLF_MDF&quot;</span>  <span class="nb">u</span> <span class="mi">1</span><span class="o">:</span><span class="mi">3</span> <span class="nb">w</span> <span class="n">l</span>
+</pre></div>
+
+<p>to plot the absorption spectrum obtained with the three different approaches.
+The final result is reported in the figure below.</p>
+<p><img alt="" src="../bse_assets/tbs2_2.png" /></p>
+<p>The RPA-KS spectrum underestimates the experimental optical threshold due to
+the well know band gap problem of DFT. Most importantly, the amplitude of the
+first peak is underestimated, a problem than is not solved when local-field
+effects are correctly included in the calculation.</p>
+<p>The RPA-GW results with QP corrections simulated with <a class="wikilink codevar-wikilink" href="../../variables/gw#mbpt_sciss">mbpt_sciss</a> does not
+show any significant improvement over RPA-KS: the RPA-GW spectrum is just
+shifted towards higher frequencies due to opening of the gap, but the shape of
+the two spectra is very similar, in particular the amplitude of the first peak
+is still underestimated.</p>
+<p>On the contrary, the inclusion of the BS kernel leads to important changes
+both in the optical threshold as well as in the amplitude of the first peak.
+This simple analysis tells us that the first peak in the absorption spectrum
+of silicon has a strong excitonic character that is not correctly described
+within the RPA. Our first BS spectrum is not converged at all and it barely
+resembles the experimental result, nevertheless this unconverged calculation
+is already able to capture the most important physics.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If <a href="https://github.com/abinit/abipy">AbiPy</a>  is installed on your machine, you can use the <a href="http://abinit.github.io/abipy/scripts/abiopen.html">abiopen</a>  script
+with the <code class="codehilite">--expose</code> option to visualize the dielectric functions stored in the MDF.nc file:</p>
+<div class="codehilite"><pre><span></span>abiopen.py tbs_2o_MDF.nc --expose --seaborn
+</pre></div>
+
+
+<p><img alt="" src="../bse_assets/abiopen_tbs_2o_MDF.png" /></p>
+<p>For further information about the MDF file and the post-processing tools provided by AbiPy,
+please consult the <a href="https://nbviewer.jupyter.org/github/abinit/abitutorials/blob/master/abitutorials/mdf.ipynb">MdfFile notebook</a> .</p>
+</div>
+<h3 id="optional-exercises">Optional Exercises<a class="headerlink" href="#optional-exercises" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p>Change the value of the Lorentzian broadening <a class="wikilink codevar-wikilink" href="../../variables/gw#zcut">zcut</a> used to avoid divergences in the continued fraction.
+  Then restart the Haydock algorithm from the <em>_BSR</em> and <em>_HAYDR_SAVE</em> files using the appropriate variables.
+  What is the main effect of the broadening on the final spectrum.
+  Does the number of iterations needed to converge depend on the broadening?</p>
+</li>
+<li>
+<p>Use the appropriate values for <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_exchange_term">bs_exchange_term</a> and <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_coulomb_term">bs_coulomb_term</a> to calculate the BS spectrum
+  without local field effects. Compare the results obtained with and without local field effects.</p>
+</li>
+<li>
+<p>Modify the input file tbs_2.abi so that the code reads in the resonant block produced in the previous run
+  and calculates the spectrum employing the method based on the direct diagonalization (use <a class="wikilink codevar-wikilink" href="../../variables/files#irdbsreso">irdbsreso</a>
+  to restart the run but remember to rename the file with the resonant block).
+  Compare the CPU time needed by the two algorithms as a function of the number of transitions in the transition space.
+  Which one has the best scaling?</p>
+</li>
+</ul>
+<h3 id="preliminary-discussion-about-convergence-studies">Preliminary discussion about convergence studies<a class="headerlink" href="#preliminary-discussion-about-convergence-studies" title="Permanent link">&para;</a></h3>
+<p>Converging the excitonic spectrum requires a careful analysis of many different parameters:</p>
+<ul>
+<li><a class="wikilink codevar-wikilink" href="../../variables/bse#bs_loband">bs_loband</a></li>
+<li><a class="wikilink codevar-wikilink" href="../../variables/basic#nband">nband</a></li>
+<li><a class="wikilink codevar-wikilink" href="../../variables/gw#ecutwfn">ecutwfn</a></li>
+<li><a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a></li>
+<li><a class="wikilink codevar-wikilink" href="../../variables/basic#ngkpt">ngkpt</a></li>
+<li><a class="wikilink codevar-wikilink" href="../../variables/basic#nshiftk">nshiftk</a></li>
+<li><a class="wikilink codevar-wikilink" href="../../variables/basic#shiftk">shiftk</a></li>
+</ul>
+<p>Since the memory requirements scale quadratically with the number of k-points
+in the <strong>full</strong> Brillouin zone <strong>times</strong> the number of valence bands
+<strong>times</strong> the number of conduction bands included in the transition space,
+it is very important to find a good compromise between accuracy and computational efficiency.</p>
+<p>First of all one should select the frequency range of interest since this
+choice has an important effect on the number of valence and conduction states
+that have to be included in the transition space. The optical spectrum is
+expected to converge faster in the number of bands than the GW corrections
+since only those transitions whose energy is &ldquo;close&rdquo; to the frequency range
+under investigation are expected to contribute.</p>
+<p><a class="wikilink codevar-wikilink" href="../../variables/gw#ecutwfn">ecutwfn</a> usually plays a secondary role since it only affects the accuracy
+of the oscillator matrix elements. We suggest avoiding any truncation of the
+initial basis set by setting <a class="wikilink codevar-wikilink" href="../../variables/gw#ecutwfn">ecutwfn</a> to a value slightly larger than the
+value of <a class="wikilink codevar-wikilink" href="../../variables/basic#ecut">ecut</a> used to generate the WFK file. One should truncate the
+initial planewave basis set only when experiencing memory problems although
+this kind of problems can be usually solved by just increasing the number of
+processors or, alternatively, with an appropriate choice of <a class="wikilink codevar-wikilink" href="../../variables/gw#gwmem">gwmem</a>.</p>
+<p>The value of <a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a> affects the accuracy of the matrix elements of the
+Coulomb term, the fundamental term that drives the creation of the excitons.
+As a consequence <a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a> should be subject to an accurate convergence
+test. As a rule of thumb, <a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a> can be chosen equal or, sometimes, even
+smaller than the value needed to converge the GW corrections.</p>
+<p>As already stated: optical spectra converge slowly with the Brillouin zone
+sampling. The convergence in the number of k-points thus represents the most
+important and tedious part of our convergence study. For this reason, this
+study should be done once converged values for the other parameters have been already found.</p>
+<h2 id="convergence-with-respect-to-the-number-of-bands-in-the-transition-space">Convergence with respect to the number of bands in the transition space<a class="headerlink" href="#convergence-with-respect-to-the-number-of-bands-in-the-transition-space" title="Permanent link">&para;</a></h2>
+<p>In this section we take advantage of the multi-dataset capabilities of ABINIT
+to perform calculations with different values for <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_loband">bs_loband</a> and <a class="wikilink codevar-wikilink" href="../../variables/basic#nband">nband</a></p>
+<p>Before running the test take some time to read the input file <em>$ABI_TESTS/tutorial/Input/tbs_3.abi</em>.</p>
+<div class="text-center"><button type="button" id="uuid-4309ca8e-dc53-4ff9-a6b1-8fbdd7966e3d" class="btn btn-default btn-labeled">
+  <span class="btn-label"><i class="fa fa-window-restore" aria-hidden="true"></i></span>View tests/tutorial/Input/tbs_3.abi
+</button></div>
+
+<div id="uuid-1f06659f-35f5-46e6-bb0c-671726675804" class="my_dialog" title="tests/tutorial/Input/tbs_3.abi" hidden><div><div class="codehilite small-text"><pre><span></span><span class="c1"># Crystalline silicon</span>
+<span class="c1"># Convergence of the number of bands in the transition space.</span>
+
+ndtset     <span class="m">2</span>
+<span class="c1">#bs_loband1  4 nband1  5</span>
+bs_loband1  <span class="m">3</span> nband1  <span class="m">6</span>
+bs_loband2  <span class="m">2</span> nband2  <span class="m">7</span>
+bs_loband3  <span class="m">2</span> nband3  <span class="m">8</span>
+<span class="c1">#bs_loband5  1 nband5  8</span>
+
+bs_coulomb_term      <span class="m">10</span> <span class="c1"># Coulomb term evaluated within the diagonal approximation.</span>
+
+irdwfk  <span class="m">1</span>
+irdscr  <span class="m">1</span>
+
+<span class="c1">#getwfk  20              # Trick to read the same file tbs_o3_DS20_WFK in each dataset</span>
+<span class="c1">#getscr  20              # Same trick for the SCR file</span>
+
+
+
+<span class="c1"># Definition of the k-point grid</span>
+<span class="c1"># MUST equal the grid used for generating the WFK file.</span>
+kptopt <span class="m">1</span>          <span class="c1"># Option for the automatic generation of k points,</span>
+ngkpt  <span class="m">4</span> <span class="m">4</span> <span class="m">4</span> 
+nshiftk <span class="m">1</span>
+chksymbreak <span class="m">0</span>             <span class="c1"># Mandatory for using symmetry-breaking k-meshes in the BS code.</span>
+shiftk    <span class="m">0</span>.11 <span class="m">0</span>.21 <span class="m">0</span>.31  <span class="c1"># This shift breaks the symmetry of the k-mesh.</span>
+
+<span class="c1"># BSE run with Haydock iterative method (only resonant + W + v)</span>
+optdriver <span class="m">99</span>  <span class="c1"># BS calculation</span>
+
+bs_calctype       <span class="m">1</span>
+mbpt_sciss          <span class="m">0</span>.8 eV  <span class="c1"># Scissors operator used to correct the KS band structure.</span>
+bs_exchange_term  <span class="m">1</span>       <span class="c1"># Exchange term included.</span>
+bs_coupling       <span class="m">0</span>       <span class="c1"># Tamm-Dancoff approximation.</span>
+
+
+bs_freq_mesh <span class="m">0</span> <span class="m">6</span> <span class="m">0</span>.02 eV  <span class="c1"># Frequency mesh.</span>
+
+bs_algorithm        <span class="m">2</span>      <span class="c1"># Haydock method.</span>
+bs_haydock_niter   <span class="m">100</span>     <span class="c1"># Max number of iterations for the Haydock method.</span>
+bs_haydock_tol     <span class="m">0</span>.05 <span class="m">0</span>  <span class="c1"># Tolerance for the iterative method.</span>
+zcut               <span class="m">0</span>.15 eV <span class="c1"># complex shift to avoid divergences in the continued fraction.</span>
+
+ecutwfn <span class="m">12</span>.0               <span class="c1"># Cutoff for the wavefunction.</span>
+ecuteps <span class="m">2</span>.0               <span class="c1"># Cutoff for W and /bare v used to calculate the BS matrix elements.</span>
+inclvkb <span class="m">2</span>
+gw_icutcoul <span class="m">3</span>               <span class="c1"># Legacy value</span>
+
+<span class="c1"># VARIABLES COMMON TO THE DIFFERENT DATASETS</span>
+
+<span class="c1"># Definition of the unit cell: fcc</span>
+acell <span class="m">3</span>*10.217         <span class="c1"># This is equivalent to   10.217 10.217 10.217</span>
+rprim  <span class="m">0</span>.0  <span class="m">0</span>.5  <span class="m">0</span>.5   <span class="c1"># FCC primitive vectors (to be scaled by acell)</span>
+       <span class="m">0</span>.5  <span class="m">0</span>.0  <span class="m">0</span>.5
+       <span class="m">0</span>.5  <span class="m">0</span>.5  <span class="m">0</span>.0
+
+<span class="c1"># Definition of the atom types</span>
+ntypat <span class="m">1</span>         <span class="c1"># There is only one type of atom</span>
+znucl <span class="m">14</span>         <span class="c1"># The keyword &quot;zatnum&quot; refers to the atomic number of the</span>
+                 <span class="c1"># possible type(s) of atom. The pseudopotential(s)</span>
+                 <span class="c1"># mentioned in the &quot;files&quot; file must correspond</span>
+                 <span class="c1"># to the type(s) of atom. Here, the only type is Silicon.</span>
+
+<span class="c1"># Definition of the atoms</span>
+natom <span class="m">2</span>           <span class="c1"># There are two atoms</span>
+typat <span class="m">1</span> <span class="m">1</span>         <span class="c1"># They both are of type 1, that is, Silicon.</span>
+xred              <span class="c1"># Reduced coordinate of atoms</span>
+   <span class="m">0</span>.0  <span class="m">0</span>.0  <span class="m">0</span>.0
+   <span class="m">0</span>.25 <span class="m">0</span>.25 <span class="m">0</span>.25
+
+<span class="c1"># Definition of the planewave basis set </span>
+ecut <span class="m">12</span>         <span class="c1"># Maximal kinetic energy cut-off, in Hartree</span>
+
+istwfk *1
+nstep  <span class="m">50</span>      <span class="c1"># Maximal number of SCF cycles</span>
+diemac <span class="m">12</span>.0
+
+
+ pp_dirpath <span class="s2">&quot;</span><span class="nv">$ABI_PSPDIR</span><span class="s2">&quot;</span>
+ pseudos <span class="s2">&quot;Pseudodojo_nc_sr_04_pw_standard_psp8/Si.psp8&quot;</span>
+
+<span class="c1">##############################################################</span>
+<span class="c1"># This section is used only for regression testing of ABINIT #</span>
+<span class="c1">##############################################################</span>
+<span class="c1">#%%&lt;BEGIN TEST_INFO&gt;</span>
+<span class="c1">#%% [setup]</span>
+<span class="c1">#%% executable = abinit</span>
+<span class="c1">#%% test_chain = tbs_1.abi, tbs_2.abi, tbs_3.abi, tbs_4.abi</span>
+<span class="c1">#%% [files]</span>
+<span class="c1">#%% files_to_test = </span>
+<span class="c1">#%%   tbs_3.abo, tolnlines= 10, tolabs=  1.1e-2,    tolrel=  4.0e-2, fld_options = -ridiculous</span>
+<span class="c1">#%% [paral_info]</span>
+<span class="c1">#%% max_nprocs = 4</span>
+<span class="c1">#%% [extra_info]</span>
+<span class="c1">#%% authors = M. Giantomassi</span>
+<span class="c1">#%% keywords = GW, BSE</span>
+<span class="c1">#%% description = </span>
+<span class="c1">#%%   Crystalline silicon</span>
+<span class="c1">#%%   Convergence of the number of bands in the transition space.</span>
+<span class="c1">#%%&lt;END TEST_INFO&gt;</span>
+</pre></div>
+</div></div>
+
+<script> $(function() { abidocs_jqueryui_dialog("#uuid-1f06659f-35f5-46e6-bb0c-671726675804", "#uuid-4309ca8e-dc53-4ff9-a6b1-8fbdd7966e3d") }); </script>
+
+<p>The convergence in the number of transitions is performed by defining two
+datasets with different values for <a class="wikilink codevar-wikilink" href="../../variables/basic#nband">nband</a> and <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_loband">bs_loband</a></p>
+<div class="codehilite"><pre><span></span>ndtset     2
+bs_loband1  3 nband1  6
+bs_loband2  2 nband2  7
+</pre></div>
+
+
+<p>The parameters defining how to build the excitonic Hamiltonian are similar to
+the ones used in <em>tbs_2.abi</em>. The only difference is in the value used for <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_coulomb_term">bs_coulomb_term</a>, <em>i.e.</em></p>
+<div class="codehilite"><pre><span></span>bs_coulomb_term  10  # Coulomb term evaluated within the diagonal approximation.
+</pre></div>
+
+
+<p>that allows us to save some CPU time during the computation of the Coulomb term.</p>
+<p>Also in this case, before running the test, we have to connect <em>tbs_3.abi</em> to the
+WFK and the SCR file produced in the first step. Note that <em>tbs_3.abi</em> uses
+<a class="wikilink codevar-wikilink" href="../../variables/files#irdwfk">irdwfk</a> and <a class="wikilink codevar-wikilink" href="../../variables/files#irdscr">irdscr</a> to read the external files, hence we have to create
+symbolic links for each dataset:</p>
+<div class="codehilite"><pre><span></span>ln -s 444_SCR tbs_3i_DS1_SCR
+ln -s 444_SCR tbs_3i_DS2_SCR
+ln -s 444_shifted_WFK tbs_3i_DS1_WFK
+ln -s 444_shifted_WFK tbs_3i_DS2_WFK
+</pre></div>
+
+<p>Now we can finally run the test with</p>
+<div class="codehilite"><pre><span></span>abinit tbs_3.abi &gt; tbs3.log 2&gt; err &amp;
+</pre></div>
+
+
+<p>This job should last 3-4 minutes so be patient!</p>
+<p>Let us hope that your calculation has been completed, and that we can examine
+the output results.</p>
+<p>Use the following sequence of <a href="http://www.gnuplot.info/">gnuplot</a>  commands:</p>
+<div class="codehilite"><pre><span></span><span class="k">p</span>   <span class="s">&quot;tbs_3o_DS1_EXC_MDF&quot;</span> <span class="nb">u</span> <span class="mi">1</span><span class="o">:</span><span class="mi">3</span> <span class="nb">w</span> <span class="n">l</span>
+<span class="k">rep</span> <span class="s">&quot;tbs_3o_DS2_EXC_MDF&quot;</span> <span class="nb">u</span> <span class="mi">1</span><span class="o">:</span><span class="mi">3</span> <span class="nb">w</span> <span class="n">l</span>
+</pre></div>
+
+<p>to plot on the same graphic the absorption spectrum obtained with different
+transition spaces. You should obtain a graphic similar (but not equal) to this one</p>
+<p><img alt="" src="../bse_assets/tbs3.png" /></p>
+<p>Note indeed that the above figure has been produced with more datasets in order
+to highlight the convergence behaviour.</p>
+<p>The results obtained with (<a class="wikilink codevar-wikilink" href="../../variables/bse#bs_loband">bs_loband</a> = 4, <a class="wikilink codevar-wikilink" href="../../variables/basic#nband">nband</a> = 5) are clearly
+unconverged as the basis set contains too few transitions that are not able to
+describe the frequency-dependence of the polarizability in the energy range
+under investigation. For a converged spectrum, we have to include the
+three higher occupied states and the first four conduction bands (the blue
+curve corresponding to <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_loband">bs_loband</a> = 2, and <a class="wikilink codevar-wikilink" href="../../variables/basic#nband">nband</a> = 7).</p>
+<p>Note that adding the first occupied band, curve (1-8), gives results that are
+almost on top of (2,8). This is due to the fact that, in silicon, the bottom
+of the first band is located at around 12 eV from the top of the conduction
+band therefore its inclusion does not lead to any significant improvement of
+the transition space in the frequency range [0, 8] eV. For completeness, we
+also report the results obtained in a separate calculation done with
+<a class="wikilink codevar-wikilink" href="../../variables/bse#bs_loband">bs_loband</a> = 2 <a class="wikilink codevar-wikilink" href="../../variables/basic#nband">nband</a> = 9 to show that four empty states are enough to converge the spectrum.</p>
+<p>We therefore fix the number of bands for the transition space using
+<a class="wikilink codevar-wikilink" href="../../variables/bse#bs_loband">bs_loband</a> = 2, <a class="wikilink codevar-wikilink" href="../../variables/basic#nband">nband</a> = 7 and we proceed to analyse the
+convergence of the spectrum with respect to the number of planewaves in the screening.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If <a href="https://github.com/abinit/abipy">AbiPy</a>  is installed on your machine, you can use the <a href="http://abinit.github.io/abipy/scripts/abicomp.html">abicomp</a>  script
+with the <code class="codehilite">mdf</code> command and the <code class="codehilite">--expose</code> option to compare
+multiple dielectric functions:</p>
+<div class="codehilite"><pre><span></span>abicomp.py mdf tbs_3o_DS*_MDF.nc --expose --seaborn
+</pre></div>
+
+
+<p><img alt="" src="../bse_assets/abicomp_tbs_3o.png" /></p>
+</div>
+<h3 id="tips-for-expert-users">Tips for expert users<a class="headerlink" href="#tips-for-expert-users" title="Permanent link">&para;</a></h3>
+<p>The use of <a class="wikilink codevar-wikilink" href="../../variables/files#irdwfk">irdwfk</a> and <a class="wikilink codevar-wikilink" href="../../variables/files#irdscr">irdscr</a> is not handy when we have several
+datasets that are reading the <strong>same</strong> external file as we are forced to use
+different names for the input of each dataset. To work around this annoyance,
+one can introduce a fictitious dataset (say dataset 99), and let the code use
+the output of this nonexistent dataset as the input of the real datasets. An
+example will help clarify: Instead of using the lengthy list of links as done
+before, we might use the much simpler sequence of commands</p>
+<div class="codehilite"><pre><span></span>ln -s 444_shifted_WFK tbs_3o_DS99_WFK
+ln -s 444_SCR         tbs_3o_DS99_SCR
+</pre></div>
+
+
+<p>provided that, in the input file, we replace <a class="wikilink codevar-wikilink" href="../../variables/files#irdwfk">irdwfk</a> and <a class="wikilink codevar-wikilink" href="../../variables/files#irdscr">irdscr</a> with</p>
+<div class="codehilite"><pre><span></span>getwfk  99   # Trick to read the same file tbs_o3_DS99_WFK in each dataset
+getscr  99   # Same trick for the SCR file
+</pre></div>
+
+
+<h2 id="convergence-with-respect-to-the-number-of-planewaves-in-the-screening">Convergence with respect to the number of planewaves in the screening<a class="headerlink" href="#convergence-with-respect-to-the-number-of-planewaves-in-the-screening" title="Permanent link">&para;</a></h2>
+<p>First of all, before running the calculation, take some time to understand
+what is done in <em>$ABI_TESTS/tutorial/Input/tbs_4.abi</em>.</p>
+<p>The structure of the input file is very similar to the one of <em>tbs_3.abi</em>, the
+main difference is in the first section:</p>
+<div class="codehilite"><pre><span></span>ndtset    2
+ecuteps: 2 ecuteps+ 1
+bs_coulomb_term 11
+</pre></div>
+
+
+<p>that instructs the code to execute two calculations where the direct term is
+constructed using different value of <a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a>. We also relax the diagonal-only
+approximation for the screening by setting <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_coulomb_term">bs_coulomb_term</a> = 11 so that
+the non-locality of <span><span class="MathJax_Preview">W(\rr, \rr')</span><script type="math/tex">W(\rr, \rr')</script></span> is correctly taken into account.</p>
+<p>It is important to stress that it is not necessary to recalculate the SCR file
+from scratch just to modify the value of <a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a> used in the BS run. The
+SCR file calculated in the preparatory step contains G-vectors whose energy
+extends up to ecuteps = 6.0 Ha. This is the <strong>maximum</strong> cutoff energy that can be
+used in our convergence tests. If the value of <a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a> specified in the
+input file is smaller than the one stored on disk, the code will read a sub-
+block of the initial matrix. A WARNING message is issued if the value
+specified in the input file is larger than the one available in the SCR file.</p>
+<p>Now we can finally run the calculation. As usual, we have to copy
+<em>$ABI_TESTS/tutorial/Input/tbs_4.abi</em> in the working directory <em>Work_bs</em>,
+then we have to create a bunch of symbolic links for the input WFK and SCR files:</p>
+<div class="codehilite"><pre><span></span>ln -s 444_SCR tbs_4i_DS1_SCR
+ln -s 444_SCR tbs_4i_DS2_SCR
+ln -s 444_shifted_WFK tbs_4i_DS1_WFK
+ln -s 444_shifted_WFK tbs_4i_DS2_WFK
+</pre></div>
+
+
+<p>Now issue</p>
+<div class="codehilite"><pre><span></span>abinit tbs_4.abi &gt; tbs4.log 2&gt; err &amp;
+</pre></div>
+
+
+<p>to execute the test (it should take around 2 minutes).</p>
+<div class="text-center"><button type="button" id="uuid-9b6410d0-c737-4ead-ae61-42ac487a3571" class="btn btn-default btn-labeled">
+  <span class="btn-label"><i class="fa fa-window-restore" aria-hidden="true"></i></span>View tests/tutorial/Input/tbs_4.abi
+</button></div>
+
+<div id="uuid-544913af-461a-4f39-a7ec-428c5ff19ac7" class="my_dialog" title="tests/tutorial/Input/tbs_4.abi" hidden><div><div class="codehilite small-text"><pre><span></span><span class="c1"># Crystalline silicon</span>
+<span class="c1"># BS run: convergence in ecuteps </span>
+
+ndtset    <span class="m">2</span>
+ecuteps: <span class="m">2</span> ecuteps+ <span class="m">1</span>
+bs_loband <span class="m">2</span>  nband  <span class="m">7</span>
+bs_coulomb_term   <span class="m">11</span>    <span class="c1"># Full Coulomb term </span>
+
+irdwfk  <span class="m">1</span>
+irdscr  <span class="m">1</span>
+
+<span class="c1">#getwfk  20              # Trick to read the same file tbs_o3_DS20_WFK in each dataset</span>
+<span class="c1">#getscr  20              # Same trick for the SCR file</span>
+
+<span class="c1"># Definition of the k-point grid</span>
+<span class="c1"># MUST be equal to the grid used for generating the WFK file.</span>
+kptopt <span class="m">1</span>                  <span class="c1"># Option for the automatic generation of k points,</span>
+ngkpt  <span class="m">4</span> <span class="m">4</span> <span class="m">4</span>              <span class="c1"># This mesh is too coarse for optical properties.</span>
+nshiftk <span class="m">1</span>
+chksymbreak <span class="m">0</span>             <span class="c1"># Mandatory for using symmetry-breaking k-meshes in the BS code.</span>
+shiftk    <span class="m">0</span>.11 <span class="m">0</span>.21 <span class="m">0</span>.31  <span class="c1"># This shift breaks the symmetry of the k-mesh.</span>
+
+<span class="c1"># BSE run with Haydock iterative method (only resonant + W + v)</span>
+optdriver <span class="m">99</span>  <span class="c1"># BS calculation</span>
+
+bs_calctype       <span class="m">1</span>
+mbpt_sciss          <span class="m">0</span>.8 eV  <span class="c1"># Scissors operator used to correct the KS band structure.</span>
+bs_exchange_term  <span class="m">1</span>       <span class="c1"># Exchange term included.</span>
+bs_coupling       <span class="m">0</span>       <span class="c1"># Tamm-Dancoff approximation.</span>
+
+
+bs_freq_mesh <span class="m">0</span> <span class="m">6</span> <span class="m">0</span>.02 eV  <span class="c1"># Frequency mesh.</span>
+
+bs_algorithm        <span class="m">2</span>      <span class="c1"># Haydock method.</span>
+bs_haydock_niter   <span class="m">100</span>     <span class="c1"># Max number of iterations for the Haydock method.</span>
+bs_haydock_tol     <span class="m">0</span>.05 <span class="m">0</span>  <span class="c1"># Tolerance for the iterative method.</span>
+zcut               <span class="m">0</span>.15 eV <span class="c1"># complex shift to avoid divergences in the continued fraction.</span>
+
+ecutwfn <span class="m">12</span>.0               <span class="c1"># Cutoff for the wavefunction.</span>
+inclvkb <span class="m">2</span>
+gw_icutcoul <span class="m">3</span>                <span class="c1"># Legacy value</span>
+
+<span class="c1"># VARIABLES COMMON TO THE DIFFERENT DATASETS</span>
+
+<span class="c1"># Definition of the unit cell: fcc</span>
+acell <span class="m">3</span>*10.217         <span class="c1"># This is equivalent to   10.217 10.217 10.217</span>
+rprim  <span class="m">0</span>.0  <span class="m">0</span>.5  <span class="m">0</span>.5   <span class="c1"># FCC primitive vectors (to be scaled by acell)</span>
+       <span class="m">0</span>.5  <span class="m">0</span>.0  <span class="m">0</span>.5
+       <span class="m">0</span>.5  <span class="m">0</span>.5  <span class="m">0</span>.0
+
+<span class="c1"># Definition of the atom types</span>
+ntypat <span class="m">1</span>         <span class="c1"># There is only one type of atom</span>
+znucl <span class="m">14</span>         <span class="c1"># The keyword &quot;zatnum&quot; refers to the atomic number of the</span>
+                 <span class="c1"># possible type(s) of atom. The pseudopotential(s)</span>
+                 <span class="c1"># mentioned in the &quot;files&quot; file must correspond</span>
+                 <span class="c1"># to the type(s) of atom. Here, the only type is Silicon.</span>
+
+<span class="c1"># Definition of the atoms</span>
+natom <span class="m">2</span>           <span class="c1"># There are two atoms</span>
+typat <span class="m">1</span> <span class="m">1</span>         <span class="c1"># They both are of type 1, that is, Silicon.</span>
+xred              <span class="c1"># Reduced coordinate of atoms</span>
+   <span class="m">0</span>.0  <span class="m">0</span>.0  <span class="m">0</span>.0
+   <span class="m">0</span>.25 <span class="m">0</span>.25 <span class="m">0</span>.25
+
+<span class="c1"># Definition of the planewave basis set </span>
+ecut <span class="m">12</span>         <span class="c1"># Maximal kinetic energy cut-off, in Hartree</span>
+
+istwfk *1
+nstep  <span class="m">50</span>      <span class="c1"># Maximal number of SCF cycles</span>
+diemac <span class="m">12</span>.0
+
+
+ pp_dirpath <span class="s2">&quot;</span><span class="nv">$ABI_PSPDIR</span><span class="s2">&quot;</span>
+ pseudos <span class="s2">&quot;Pseudodojo_nc_sr_04_pw_standard_psp8/Si.psp8&quot;</span>
+
+<span class="c1">##############################################################</span>
+<span class="c1"># This section is used only for regression testing of ABINIT #</span>
+<span class="c1">##############################################################</span>
+<span class="c1">#%%&lt;BEGIN TEST_INFO&gt;</span>
+<span class="c1">#%% [setup]</span>
+<span class="c1">#%% executable = abinit</span>
+<span class="c1">#%% test_chain = tbs_1.abi, tbs_2.abi, tbs_3.abi, tbs_4.abi</span>
+<span class="c1">#%% [files]</span>
+<span class="c1">#%% files_to_test = </span>
+<span class="c1">#%%   tbs_4.abo, tolnlines= 10, tolabs=  1.1e-2,    tolrel=  4.0e-2, fld_options = -ridiculous</span>
+<span class="c1">#%% [paral_info]</span>
+<span class="c1">#%% max_nprocs = 4</span>
+<span class="c1">#%% [extra_info]</span>
+<span class="c1">#%% authors = M. Giantomassi</span>
+<span class="c1">#%% keywords = GW, BSE</span>
+<span class="c1">#%% description = </span>
+<span class="c1">#%%   Crystalline silicon</span>
+<span class="c1">#%%   BS run: convergence in ecuteps </span>
+<span class="c1">#%%&lt;END TEST_INFO&gt;</span>
+</pre></div>
+</div></div>
+
+<script> $(function() { abidocs_jqueryui_dialog("#uuid-544913af-461a-4f39-a7ec-428c5ff19ac7", "#uuid-9b6410d0-c737-4ead-ae61-42ac487a3571") }); </script>
+
+<p>Once the calculation is completed, plot the spectra obtained with different <a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a> using <a href="http://www.gnuplot.info/">gnuplot</a> :</p>
+<div class="codehilite"><pre><span></span><span class="k">p</span> <span class="s">&quot;tbs_4o_DS1_EXC_MDF&quot;</span> <span class="nb">u</span> <span class="mi">1</span><span class="o">:</span><span class="mi">3</span> <span class="nb">w</span> <span class="n">l</span>
+<span class="k">rep</span> <span class="s">&quot;tbs_4o_DS2_EXC_MDF&quot;</span> <span class="nb">u</span> <span class="mi">1</span><span class="o">:</span><span class="mi">3</span> <span class="nb">w</span> <span class="n">l</span>
+</pre></div>
+
+<p>Here we show the results of a convergence study done with <em>four</em> different values or <code class="codehilite">ecuteps</code>
+to highlight the convergence behavior:</p>
+<p><img alt="" src="../bse_assets/tbs4.png" /></p>
+<p>The spectrum is found to converge quickly in <a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a>. The curves obtained
+with <a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a> = 3 and 4 Ha are almost indistinguishable from each other. Our
+final estimate for <a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a> is therefore 3 Ha.</p>
+<p>Note that this value is smaller than the one required to converge the QP
+corrections within 0.01 eV (in the <a href="../gw1">first GW tutorial</a> of the GW
+tutorial we obtained 6.0 Ha). This is a general behavior, in the sense that
+Bethe-Salpeter spectra, unlike GW corrections, are not very sensitive
+to truncations in the planewave expansion of W. Reasonable BS spectra are
+obtained even when W is treated within the diagonal approximation or,
+alternatively, with model dielectric functions.</p>
+<p>Note also how the two peaks are affected in a different way by the change of
+<a class="wikilink codevar-wikilink" href="../../variables/gw#ecuteps">ecuteps</a>, with the first peak affected the most. This behavior is
+consistent with our affirmation that the first peak of silicon has a strong excitonic character.</p>
+<h2 id="convergence-with-respect-to-the-number-of-k-points">Convergence with respect to the number of k-points<a class="headerlink" href="#convergence-with-respect-to-the-number-of-k-points" title="Permanent link">&para;</a></h2>
+<p>The last parameter that should be checked for convergence is the number of
+k-points. This convergence study represents the most tedious and difficult
+part since it requires the generation of new WFK files and of the new SCR file
+for each k-mesh (the list of k-points for the wavefunctions and the set of
+q-points in the screening must be consistent with each other).</p>
+<p>The file <em>$ABI_TESTS/tutorial/Input/tbs_5.abi</em> gathers the different steps of
+a standard BS calculation (generation of two WFK file, screening calculation,
+BS run) into a single input. The calculation is done with the converged
+parameters found in the previous studies, only <a class="wikilink codevar-wikilink" href="../../variables/basic#ngkpt">ngkpt</a> has been intentionally left undefined.</p>
+<div class="text-center"><button type="button" id="uuid-2b1c58f0-5ad8-46a6-bbed-4c79f310754b" class="btn btn-default btn-labeled">
+  <span class="btn-label"><i class="fa fa-window-restore" aria-hidden="true"></i></span>View tests/tutorial/Input/tbs_5.abi
+</button></div>
+
+<div id="uuid-a327edc1-3d71-4baf-ab81-d826e50f8fe3" class="my_dialog" title="tests/tutorial/Input/tbs_5.abi" hidden><div><div class="codehilite small-text"><pre><span></span><span class="c1"># Crystalline silicon </span>
+<span class="c1"># Template for converge study on ngkpt</span>
+<span class="c1"># 1) GS</span>
+<span class="c1"># 2) generation of the WFK file on a symmetric k-mesh</span>
+<span class="c1"># 3) generation of the WFK file on a shifted k-mesh that breaks the symmetry of the BZ sampling</span>
+<span class="c1"># 4) SCR calculation using the WFK generated in the second dataset </span>
+<span class="c1"># 5) BS run with Haydock method (no coupling)</span>
+<span class="c1">#</span>
+ndtset <span class="m">5</span>
+
+<span class="c1"># Definition of the k-point grid</span>
+kptopt <span class="m">1</span>             <span class="c1"># Option for the automatic generation of k points,</span>
+ngkpt  <span class="m">5</span> <span class="m">5</span> <span class="m">5</span>
+nshiftk <span class="m">1</span>
+shiftk  <span class="m">0</span>.0 <span class="m">0</span>.0 <span class="m">0</span>.0  <span class="c1"># Gamma-centered k-mesh is </span>
+
+<span class="c1"># Dataset1: self-consistent calculation</span>
+tolvrs1 <span class="m">1</span>.0d-8
+prtden1 <span class="m">1</span>
+
+<span class="c1"># Dataset2: definition of parameters for the calculation of the wfk file on the symmetric k-mesh.</span>
+iscf2    -2       <span class="c1"># non self-consistency, read previous density file</span>
+getden2  <span class="m">1</span>
+tolwfr2  <span class="m">1</span>.0d-8  
+nband2    <span class="m">105</span>
+nbdbuf2    <span class="m">5</span>      <span class="c1"># The last five states are excluded from the converge check</span>
+
+<span class="c1"># Dataset3: calculation of the WFK file on the shifted k-mesh to break the symmetry.</span>
+iscf3    -2 <span class="c1"># non self-consistency, read previous density file</span>
+getden3   <span class="m">1</span>
+tolwfr3  <span class="m">1</span>.0d-8  
+nband3    <span class="m">15</span>            <span class="c1"># Here we can reduce the number of bands since this WFK file is only used in the BS run.</span>
+nbdbuf3    <span class="m">5</span>            <span class="c1"># The last five states are excluded from the converge check</span>
+chksymbreak3 <span class="m">0</span>          <span class="c1"># To skip the check on the k-mesh.</span>
+shiftk3    <span class="m">0</span>.11 <span class="m">0</span>.21 <span class="m">0</span>.31  <span class="c1"># This shift breaks the symmetry of the k-mesh.</span>
+
+<span class="c1"># Dataset3: creation of the screening (eps^-1) matrix</span>
+optdriver4 <span class="m">3</span>
+gwpara4    <span class="m">2</span>
+inclvkb4   <span class="m">2</span>
+awtr4      <span class="m">1</span>
+symchi4    <span class="m">1</span>
+getwfk4    <span class="m">2</span>
+ecuteps4   <span class="m">6</span>
+ecutwfn4   <span class="m">8</span>
+nband4    <span class="m">100</span>
+nfreqre4   <span class="m">1</span>   <span class="c1"># Only the static limit is needed for standard BSE calculations.</span>
+nfreqim4   <span class="m">0</span>
+
+<span class="c1"># BSE run with Haydock iterative method (only resonant + W + v)</span>
+optdriver5 <span class="m">99</span>              <span class="c1"># BS calculation</span>
+getscr5    <span class="m">4</span>
+getwfk5    <span class="m">3</span>               <span class="c1"># Read the WFK generated on the shifted k-mesh.</span>
+chksymbreak5 <span class="m">0</span>          <span class="c1"># To skip the check on the k-mesh.</span>
+shiftk5    <span class="m">0</span>.11 <span class="m">0</span>.21 <span class="m">0</span>.31  <span class="c1"># This shift breaks the symmetry of the k-mesh.</span>
+
+bs_calctype5       <span class="m">1</span>
+mbpt_sciss5          <span class="m">0</span>.8 eV  <span class="c1"># Scissors operator used to correct the KS band structure.</span>
+bs_exchange_term5  <span class="m">1</span>       <span class="c1"># Exchange term included.</span>
+bs_coulomb_term5   <span class="m">11</span>
+bs_coupling5       <span class="m">0</span>       <span class="c1"># Tamm-Dancoff approximation.</span>
+
+bs_loband5 <span class="m">2</span>  
+nband5     <span class="m">8</span>
+ecuteps5   <span class="m">3</span>
+
+bs_freq_mesh5 <span class="m">0</span> <span class="m">6</span> <span class="m">0</span>.02 eV  <span class="c1"># Frequency mesh.</span>
+
+bs_algorithm5        <span class="m">2</span>      <span class="c1"># Haydock method.</span>
+bs_haydock_niter5   <span class="m">100</span>     <span class="c1"># Max number of iterations for the Haydock method.</span>
+bs_haydock_tol5     <span class="m">0</span>.05 <span class="m">0</span>  <span class="c1"># Tolerance for the iterative method.</span>
+zcut5               <span class="m">0</span>.1 eV  <span class="c1"># complex shift to avoid divergences in the continued fraction.</span>
+
+ecutwfn5 <span class="m">8</span>.0               <span class="c1"># Cutoff for the wavefunction.</span>
+inclvkb5 <span class="m">2</span>
+
+<span class="c1"># VARIABLES COMMON TO THE DIFFERENT DATASETS</span>
+
+<span class="c1"># Definition of the unit cell: fcc</span>
+acell <span class="m">3</span>*10.217         <span class="c1"># This is equivalent to   10.217 10.217 10.217</span>
+rprim  <span class="m">0</span>.0  <span class="m">0</span>.5  <span class="m">0</span>.5   <span class="c1"># FCC primitive vectors (to be scaled by acell)</span>
+       <span class="m">0</span>.5  <span class="m">0</span>.0  <span class="m">0</span>.5
+       <span class="m">0</span>.5  <span class="m">0</span>.5  <span class="m">0</span>.0
+
+<span class="c1"># Definition of the atom types</span>
+ntypat <span class="m">1</span>         <span class="c1"># There is only one type of atom</span>
+znucl <span class="m">14</span>         <span class="c1"># The keyword &quot;zatnum&quot; refers to the atomic number of the</span>
+                 <span class="c1"># possible type(s) of atom. The pseudopotential(s)</span>
+                 <span class="c1"># mentioned in the &quot;files&quot; file must correspond</span>
+                 <span class="c1"># to the type(s) of atom. Here, the only type is Silicon.</span>
+
+<span class="c1"># Definition of the atoms</span>
+natom <span class="m">2</span>           <span class="c1"># There are two atoms</span>
+typat <span class="m">1</span> <span class="m">1</span>         <span class="c1"># They both are of type 1, that is, Silicon.</span>
+xred              <span class="c1"># Reduced coordinate of atoms</span>
+   <span class="m">0</span>.0  <span class="m">0</span>.0  <span class="m">0</span>.0
+   <span class="m">0</span>.25 <span class="m">0</span>.25 <span class="m">0</span>.25
+
+<span class="c1"># Definition of the planewave basis set </span>
+ecut <span class="m">8</span>         <span class="c1"># Maximal kinetic energy cut-off, in Hartree</span>
+
+istwfk *1
+nstep  <span class="m">50</span>      <span class="c1"># Maximal number of SCF cycles</span>
+diemac <span class="m">12</span>.0
+
+
+ pp_dirpath <span class="s2">&quot;</span><span class="nv">$ABI_PSPDIR</span><span class="s2">&quot;</span>
+ pseudos <span class="s2">&quot;PseudosTM_pwteter/14si.pspnc&quot;</span>
+</pre></div>
+</div></div>
+
+<script> $(function() { abidocs_jqueryui_dialog("#uuid-a327edc1-3d71-4baf-ab81-d826e50f8fe3", "#uuid-2b1c58f0-5ad8-46a6-bbed-4c79f310754b") }); </script>
+
+<p>Use <em>tbs_5.abi</em> as a template for performing BS calculations with different
+k-meshes. For example, you might try to compare the three meshes 4x4x4, 5x5x5,
+and 6x6x6. To facilitate the analysis of the results, we suggest to run the
+calculations in different directories so that we can keep the output results separated.</p>
+<p>Be aware that both the CPU time as well as the memory requirements increase
+quickly with the number of divisions in the mesh. These are, for example, the
+CPU times required by different k-meshes on Intel Xeon X5570:</p>
+<div class="codehilite"><pre><span></span>4x4x4:    +Overall time at end (sec) : cpu=        112.4  wall=        112.4
+5x5x5:    +Overall time at end (sec) : cpu=        362.8  wall=        362.8
+6x6x6:    +Overall time at end (sec) : cpu=        914.8  wall=        914.8
+8x8x8:    +Overall time at end (sec) : cpu=       5813.3  wall=       5813.3
+10x10x10: +Overall time at end (sec) : cpu=      20907.1  wall=      20907.1
+12x12x12: +Overall time at end (sec) : cpu=      62738.2  wall=      62738.2
+</pre></div>
+
+
+<p>6x6x6 is likely the most dense sampling you can afford on a single-CPU
+machine. For you convenience, we have collected the results of the convergence
+test in the figure below.</p>
+<p><img alt="" src="../bse_assets/tbs5.png" /></p>
+<p>As anticipated, the spectrum converges slowly with the number of k-points and
+our first calculation done with the 4x4x4 grid is severely unconverged. The
+most accurate results are obtained with the 12x12x12 k-mesh, but even this
+sampling leads to converged results only for frequencies below 4.5 eV. This is
+a problem common to all BS computations, in the sense that it is extremely
+difficult to achieve global converge in the spectra. This analysis shows that
+we can trust the 12x12x12 results in the [0:4,5] eV range while the correct
+description of the spectrum at higher energies would require the inclusion of
+more k-point and, possibly, more bands so that the band dispersion is
+correctly taken into account (even the RPA spectrum does not converge at high
+frequencies when 12x12x12 is used).</p>
+<p>It should be stressed that <a class="wikilink codevar-wikilink" href="../../variables/gw#zcut">zcut</a> plays a very important role in these
+converge tests. For example, the results obtained with the 8x8x8 or the
+10x10x10 k-mesh can be brought closer to the 12x12x12 by just increasing the
+Lorentzian broadening. When comparing theory with experiments, it is common to
+treat <a class="wikilink codevar-wikilink" href="../../variables/gw#zcut">zcut</a> as an <em>a posteriori</em> parameter chosen to produce the best
+agreement with the experiment.</p>
+<h2 id="additional-exercises">Additional exercises<a class="headerlink" href="#additional-exercises" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>Use <a class="wikilink codevar-wikilink" href="../../variables/bse#bs_coupling">bs_coupling</a> = 1 to perform an excitonic calculation for silicon including the coupling term.
+  Compare the imaginary part of the macroscopic dielectric function obtained with and without coupling.
+  Do you find significant differences? (Caveat: calculations with coupling cannot use the Haydock method
+  and are much more CPU demanding. You might have to decrease some input parameters to have results in reasonable time.)</p>
+</li>
+<li>
+<p>Calculate the one-shot GW corrections for silicon following the <a href="../gw1">first GW tutorial</a>.
+  Then use the <code class="codehilite">_GW</code> file produced by the code to calculate the absorption spectrum.</p>
+</li>
+<li>
+<p>Learn how to use AbiPy to automate BS calculations as described in this
+  <a href="https://nbviewer.jupyter.org/github/abinit/abitutorials/blob/master/abitutorials/bse/lesson_bse.ipynb">jupyter notebook</a>.</p>
+</li>
+</ul>
+<h2 id="notes-on-the-mpi-implementation">Notes on the MPI implementation<a class="headerlink" href="#notes-on-the-mpi-implementation" title="Permanent link">&para;</a></h2>
+<p>In this section, we discuss the approach used to parallelize the two steps of
+the BS run, <em>i.e.</em> the construction of the H matrix and the evaluation of the
+macroscopic dielectric function.</p>
+<p>First of all, it is important to stress that, unlike the GW code, the BS
+routines do not employ any kind of memory distribution for the wavefunctions.
+The entire set of orbitals used to construct the transition space is stored on
+each node This choice has been dictated by the fact that the size of H is
+usually much larger than the array used to store the wavefunction, hence it is
+much more important to distribute the matrix than the wavefunctions. Besides,
+having all the states on each node simplifies the calculation of several
+intermediate quantities needed at run-time.</p>
+<p>The memory allocated for the wavefunctions and the screening thus will not
+scale with the number of processors. However, for very memory demanding
+calculations, the real space orbitals can be calculated on the fly with an
+increase in computational time instead. This option is controlled by the
+second digit of the input variable <a class="wikilink codevar-wikilink" href="../../variables/gw#gwmem">gwmem</a>.</p>
+<p>When discussing the MPI parallelization of the Bethe-Salpeter routines, we
+have to consider the two steps separately.</p>
+<p>In the first step, the upper triangle of the resonant (coupling) block is
+distributed among the nodes. Each CPU computes its own portion and stores the
+results in a temporary array. At the end of the computation, the portions of
+the upper triangle are communicated to the master node which writes the binary file BSR (BSC).</p>
+<p>In the second step, each node reads the data stored in the external files in
+order to build the excitonic Hamiltonian. The matrix is distributed using a
+column-block partitioning, so that the matrix-vector multiplications required
+in the Haydock iterative scheme can be easily performed in parallel (see the
+schematic representation reported below). A similar distribution scheme is
+also employed for the conjugate-gradient minimization. For a balanced
+distribution of computational work, the number of processors should divide the
+total number of resonant transitions.</p>
+<p><img alt="" src="../paral_mbt_assets/MPI_mv.png" /></p>
+                
+                  
+                
+              
+
+<!-- 
+add dropdown button with toolbar (based on https://bootsnipp.com/snippets/featured/inbox-by-gmail)
+and return to Top button (based on https://codepen.io/rdallaire/pen/apoyx)
+-->
+<div class="md-container">
+  <div class="row">
+    <div id="inbox">
+      <div class="fab btn-group show-on-hover dropup">
+        <div data-toggle="tooltip" data-placement="left" title="Menu" style="margin-left: 42px;">
+          <button id="return-to-top" type="button" class="btn btn-primary btn-io dropdown-toggle" data-toggle="dropdown">
+            <span class="fa-stack fa-2x">
+                <i class="fa fa-circle fa-stack-2x fab-backdrop"></i>
+                <i class="fa fa-chevron-up fa-stack-1x fa-inverse fab-primary"></i>
+                <i class="fa fa-map-signs fa-stack-1x fa-inverse fab-secondary"></i>
+            </span>
+          </button>
+        </div>
+        <ul class="dropdown-menu dropdown-menu-right" role="menu">
+        
+        
+          <li><a href="../../about/release-notes/" data-toggle="tooltip" data-placement="left" 
+                  title="About"><i class="fa fa-info-circle"></i></a></li>
+        
+          <li><a href="../../developers/git_and_gitlab/" data-toggle="tooltip" data-placement="left" 
+                  title="Developers"><i class="fa fa-terminal"></i></a></li>
+        
+          <li><a href="../../theory/geometry/" data-toggle="tooltip" data-placement="left" 
+                  title="Theory"><i class="fa fa-book"></i></a></li>
+        
+          <li><a href="../" data-toggle="tooltip" data-placement="left" 
+                  title="Tutorial"><i class="fa fa-graduation-cap"></i></a></li>
+        
+          <li><a href="../../variables/" data-toggle="tooltip" data-placement="left" 
+                  title="Variables"><i class="fa fa-file-text-o"></i></a></li>
+        
+          <li><a href="../../topics/features/" data-toggle="tooltip" data-placement="left" 
+                  title="Topics"><i class="fa fa-question"></i></a></li>
+        
+          <li><a href="../.." data-toggle="tooltip" data-placement="left" 
+                  title="User Guide"><i class="fa fa-user-circle-o"></i></a></li>
+        
+        <!--
+        Example: 
+        <li><a href="/index.html" data-toggle="tooltip" data-placement="left" title="User-Guide">
+              <i class="fa fa-user-circle-o"></i></a></li>
+        -->
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+              
+                
+              
+            </article>
+          </div>
+        </div>
+      </main>
+      
+    <!-- Add tabs to footer -->
+    
+        
+
+  
+
+<nav class="md-tabs md-tabs--active" data-md-component="tabs">
+  <div class="md-tabs__inner md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../.." title="User Guide" class="md-tabs__link">
+          User Guide
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../../topics/features/" title="Topics" class="md-tabs__link">
+          Topics
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../../variables/" title="Variables" class="md-tabs__link">
+          Variables
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../" title="Tutorial" class="md-tabs__link md-tabs__link--active">
+          Tutorial
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../../theory/geometry/" title="Theory" class="md-tabs__link">
+          Theory
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../../developers/git_and_gitlab/" title="Developers" class="md-tabs__link">
+          Developers
+        </a>
+      
+    </li>
+  
+
+      
+        
+  
+  
+    <li class="md-tabs__item">
+      
+        <a href="../../about/release-notes/" title="About" class="md-tabs__link">
+          About
+        </a>
+      
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+    
+        
+<footer class="md-footer">
+  
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+        
+          <a href="../gw2/" title="GW2" class="md-flex md-footer-nav__link md-footer-nav__link--prev" rel="prev">
+            <div class="md-flex__cell md-flex__cell--shrink">
+              <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+            </div>
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+              <span class="md-flex__ellipsis">
+                <span class="md-footer-nav__direction">
+                  Previous
+                </span>
+                GW2
+              </span>
+            </div>
+          </a>
+        
+        
+          <a href="../basepar/" title="Base" class="md-flex md-footer-nav__link md-footer-nav__link--next" rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+              <span class="md-flex__ellipsis">
+                <span class="md-footer-nav__direction">
+                  Next
+                </span>
+                Base
+              </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink">
+              <i class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          </a>
+        
+      </nav>
+    </div>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+            <center>Abinit version 9.4.2</center>
+        
+        
+          <div class="md-footer-copyright__highlight">
+            Copyright &copy; 2020-2021 The Abinit Group (MG, MS)
+          </div>
+        
+        powered by
+        <a href="http://www.mkdocs.org">MkDocs</a>
+        and
+        <a href="https://squidfunk.github.io/mkdocs-material/">
+          Material for MkDocs</a>
+      </div>
+      
+        
+  <div class="md-footer-social">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    
+      <a href="https://github.com/abinit/abinit" class="md-footer-social__link fa fa-github-alt"></a>
+    
+      <a href="https://twitter.com/hashtag/abinit" class="md-footer-social__link fa fa-twitter"></a>
+    
+      <a href="http://www.facebook.com/abinit.org" class="md-footer-social__link fa fa-facebook"></a>
+    
+      <a href="https://www.youtube.com/watch?v=gcbfb_Mteo4" class="md-footer-social__link fa fa-youtube"></a>
+    
+  </div>
+
+      
+    </div>
+  </div>
+</footer>
+      
+
+    </div>
+    
+      <script src="../../assets/javascripts/application.02434462.js"></script>
+      
+      <script>app.initialize({version:"0.17.5",url:{base:"../.."}})</script>
+      
+        <script src="../../extra_javascript/jquery.dialogextend.min.js"></script>
+      
+        <script src="../../extra_javascript/abidocs.js"></script>
+      
+    
+    
+      
+        <script>!function(e,a,t,n,o,c,i){e.GoogleAnalyticsObject=o,e.ga=e.ga||function(){(e.ga.q=e.ga.q||[]).push(arguments)},e.ga.l=1*new Date,c=a.createElement(t),i=a.getElementsByTagName(t)[0],c.async=1,c.src="https://www.google-analytics.com/analytics.js",i.parentNode.insertBefore(c,i)}(window,document,"script",0,"ga"),ga("create","UA-116681470-1","docs.abinit.org"),ga("set","anonymizeIp",!0),ga("send","pageview");var links=document.getElementsByTagName("a");if(Array.prototype.map.call(links,function(e){e.host!=document.location.host&&e.addEventListener("click",function(){var a=e.getAttribute("data-md-action")||"follow";ga("send","event","outbound",a,e.href)})}),document.forms.search){var query=document.forms.search.query;query.addEventListener("blur",function(){if(this.value){var e=document.location.pathname;ga("send","pageview",e+"?q="+this.value)}})}</script>
+      
+    
+  </body>
+</html>
